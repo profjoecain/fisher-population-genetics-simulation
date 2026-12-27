@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<!--
+Short title: Fisher 3.0
+Full title: Mathematical population genetics simulation: R. A. Fisher (1915-1947)
+Comment: This simulation was created using Claude Opus 5.6 in December 2026 by Professor Joe Cain. It extends Fisher 2.0 and is based on R. A. Fisher’s publications of 1915, 1918, 1922, 1928, 1929, 1930, 1931, 1932, 1934, 1935, 1936, 1937, 1938, 1939, 1941, 1944 (with S. B. Holt) and 1947 (with E. B. Ford). This simulation is Creative Commons CC BY-NC-ND 4.0.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fisher 3.0: R. A. Fisher’s Population Genetics Simulation</title>
+<meta name="description" content="Nine free interactive simulations of R. A. Fisher’s population genetics, from his papers of 1915 to 1947: selection, chance, dominance, polymorphism and more.">
+<meta name="author" content="Professor Joe Cain">
+<link rel="canonical" href="https://profjoecain.net/aa-fisher-3-mathematical-population-genetics/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["SoftwareApplication", "LearningResource"], "@id": "https://profjoecain.net/aa-fisher-3-mathematical-population-genetics/#app", "name": "Fisher 3.0", "alternateName": "Fisher 3.0: R. A. Fisher’s Population Genetics Simulation", "description": "Nine free interactive simulations of R. A. Fisher’s population genetics, from his papers of 1915 to 1947: selection, chance, dominance, polymorphism and more.", "url": "https://profjoecain.net/aa-fisher-3-mathematical-population-genetics/", "mainEntityOfPage": "https://profjoecain.net/fisher-3-mathematical-population-genetics-interactive-simulation/", "softwareVersion": "3.0", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (runs in a web browser)", "isAccessibleForFree": true, "inLanguage": "en-GB", "copyrightYear": 2026, "dateCreated": "2026-12", "learningResourceType": "Interactive simulation", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "author": {"@type": "Person", "name": "Professor Joe Cain", "url": "https://profjoecain.net/", "sameAs": "https://orcid.org/0000-0003-1113-5157"}, "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;/* UCL brand palette: dark purple #361A54, white, bright purple #993BFF, mid purple #BA82FF, light purple #DDBDFF, pale purple #EEDEFF */--bg:light-dark(#fafafa,#361a54);--ink:light-dark(#361a54,#fafafa);--mute:light-dark(#66557a,#d9c6f0);--line:light-dark(#eedeff,#55367a);--band:light-dark(#ddbdff,#28123f);--bandi:light-dark(#361a54,#eedeff);--th:light-dark(#993bff,#ba82ff);--rep:light-dark(rgba(54,26,84,.28),rgba(239,221,255,.30));--mid:light-dark(#ba82ff,#ddbdff);--field:light-dark(#faf5ff,#2c1446)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);font-weight:700}
+h2{font-size:24px;font-weight:700;margin-bottom:10px}
+h3{font-size:17px;font-weight:500;margin-bottom:6px}
+.band{padding:clamp(22px,3.4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:72ch;margin:10px 0 0}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;margin-top:22px}
+.fig{position:relative;min-height:340px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+#big{height:min(58vh,520px);min-height:340px}
+.small{height:250px;min-height:250px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:8px 0 0}
+.key i{display:inline-block;width:22px;height:0;border-top:3px solid var(--ink);vertical-align:middle;margin-right:6px}
+.key i.r{border-top:2px solid var(--rep)}.key i.t{border-top:3px dashed var(--th)}.key i.d{border-top:3px dotted var(--th)}
+form{display:grid;gap:12px;align-content:start}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0;display:grid;gap:10px}
+legend{font-weight:600;font-size:14px;padding:0 4px}
+label{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:4px 10px;align-items:center;font-size:14px}
+label.wide{grid-template-columns:minmax(0,1fr)}
+label small,fieldset>small{grid-column:1/-1;color:var(--mute);font-size:13px;line-height:1.35}
+input,select,button{font:inherit;font-size:16px}
+input,select{width:100%;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);text-align:right}
+select{text-align:left}
+input:disabled{opacity:.5}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--th);outline-offset:2px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.res{background:var(--band);color:var(--bandi)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 24px;margin:14px 0 18px}
+.stats b{display:block;font:700 clamp(24px,3vw,32px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
+.stats span{font-size:14px}
+.checks{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.checks li{background:color-mix(in srgb,var(--bg) 55%,transparent);border-radius:8px;padding:10px 12px;font-size:15px}
+.checks li b{font-weight:600}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:18px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.notes p,.notes li{max-width:70ch}
+.eq{font-family:"Space Grotesk",sans-serif;background:var(--field);border-radius:8px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+.fine{font-size:13px;color:var(--mute)}
+#msg{font-size:14px;color:var(--mute);min-height:1.4em}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}@media(max-width:1100px){.pair{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.res{transition:background .4s}}
+
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;border-bottom:2px solid var(--line);margin-top:22px}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:11px 14px;min-height:44px;font-weight:600;font-size:15px;border-radius:8px 8px 0 0}
+nav a:hover{background:var(--field)}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+nav a:focus-visible,.notes a:focus-visible,.refs a:focus-visible{outline:3px solid var(--th);outline-offset:-3px}
+@media(min-width:800px){nav{flex-wrap:wrap}}
+.head2{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:24px}
+.head2 h2{font-size:clamp(23px,2.8vw,32px);margin:0}
+.head2 span{color:var(--mute);font-size:14px}
+.key i.m{border-top:3px solid var(--mid)}.key i.b{border-top:3px solid var(--th)}
+.key i.o,.key i.g{width:10px;height:10px;border-radius:50%;background:var(--ink);border:0}.key i.g{background:none;border:2px solid var(--th)}
+.fig canvas{touch-action:pan-y}
+.tip{position:absolute;top:6px;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.5;box-shadow:0 2px 10px rgba(54,26,84,.18);max-width:240px;z-index:2}
+.tip div:first-child{color:var(--mute)}.tip i{display:inline-block;width:14px;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.xh{position:absolute;width:1px;background:var(--mute);opacity:.6;pointer-events:none}
+[hidden]{display:none!important}
+[aria-busy] .fig canvas{opacity:.45}
+.pair.solo{grid-template-columns:minmax(0,1fr)}
+input[type=number]{padding-inline:6px;letter-spacing:-.01em;appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{-webkit-appearance:none}
+.tw{overflow-x:auto;margin:8px 0}table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:5px 12px 5px 0;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}tr:last-child td{font-weight:600}
+.notes a,.refs a{color:inherit}.refs li{margin-bottom:.5em;overflow-wrap:anywhere}
+.checks small{font-size:13px}
+</style>
+</head>
+<body>
+<div id="pjc-hdr" style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;max-width:1240px;margin:0 auto 1cm;padding:6px max(5vw,16px);font:10pt/1.4 Helvetica,Arial,sans-serif;color:inherit"><span>Professor Joe Cain</span><a href="https://profjoecain.net" style="color:inherit;text-decoration:none">profjoecain.net</a></div>
+<header class="band"><div class="wrap">
+<h1>Fisher 3.0</h1>
+<p class="lede"><b>Fisher 3.0</b> models the population genetics of R. A. Fisher across his papers from 1915 to 1947, with <i>The Genetical Theory of Natural Selection</i> (1930) at the centre. It has nine simulations. The first is the single-gene model of Fisher 2.0. The other eight are new, and follow his papers. Where Fisher worked out a figure by hand, the simulated result is set beside it.</p>
+<p class="lede"><b>Instructions:</b> Choose a simulation. Start from a preset, or set the numbers yourself, and press Run. To repeat with different luck, press New seed and run. Point at a chart to read its values. See also <a href="#new" style="color:inherit">what is new since Fisher 2.0</a> and <a href="#sources" style="color:inherit">the sources</a>.</p>
+<p class="lede">A <a href="https://profjoecain.net/fisher-3-mathematical-population-genetics-interactive-simulation/" style="color:inherit">User Manual</a> is available.</p>
+<nav id="nav" aria-label="Simulations"></nav>
+<div class="head2"><h2 id="title"></h2><span id="src"></span></div>
+<div id="lede"></div>
+<div class="main">
+<section>
+<h3 id="h0" hidden></h3><p id="p0" hidden></p>
+<div class="fig " id="big"><canvas id="c0" role="img"></canvas><div class="xh" id="l0" hidden></div><div class="tip" id="t0" hidden></div></div>
+<div class="key" id="k0"></div>
+<p id="msg" role="status"></p>
+<div class="pair">
+<div><h3 id="h1"></h3><p class="fine" id="p1"></p><div class="fig small"><canvas id="c1" role="img"></canvas><div class="xh" id="l1" hidden></div><div class="tip" id="t1" hidden></div></div><div class="key" id="k1"></div></div>
+<div id="b2"><h3 id="h2"></h3><p class="fine" id="p2"></p><div class="fig small"><canvas id="c2" role="img"></canvas><div class="xh" id="l2" hidden></div><div class="tip" id="t2" hidden></div></div><div class="key" id="k2"></div></div>
+<!-- STS stands for 'science and technology studies' and UCL stands for 'University College London'. -->
+</div>
+</section>
+<form id="f" autocomplete="off">
+<div class="btns"><button type="submit">Run</button><button type="button" class="ghost" id="again">New seed and run</button><button type="button" class="ghost" id="copy">Copy data</button></div>
+<div id="ctl" style="display:grid;gap:12px"></div>
+<small id="derived" style="color:var(--mute)"></small>
+</form>
+</div>
+</div></header>
+
+<section class="band res"><div class="wrap">
+<h2>Results and theory checks</h2>
+<div class="stats" id="stats"></div>
+<ul class="checks" id="checks"></ul>
+</div></section>
+
+<section class="band" id="notes" style="border-top:1px solid var(--line)"><div class="wrap notes">
+<div><h2>How the models work</h2>
+<p><b>One gene.</b> Each generation applies mutation, then selection, then the chance survival of 2n genes.</p>
+<p class="eq">p → [a·p² + b·pq] / (a·p² + 2b·pq + c·q²)</p>
+<p>Here q = 1 − p, and a, b, c are the fitnesses of AA, Aa and aa.</p>
+<p><b>Many factors.</b> The same chance survival, applied to every varying locus at once. Fisher's curve for one mutation a generation is</p>
+<p class="eq">df = 4 cosec θ · (1 − e<sup>−2an(1 + cos θ)</sup>) / (1 − e<sup>−4an</sup>) dθ</p>
+<p><b>Dominance.</b> The handicap 1 − v shrinks at the rate you set, multiplied by the share of future ancestry that is heterozygous. For a rare mutation that share is</p>
+<p class="eq">2kv / (1 − v)(2 − v)</p>
+<p>The dots come from a separate two-locus calculation with free recombination, which does not use the formula. For poultry, 40 unlinked genes are followed through repeated crosses to the wild.</p>
+<p><b>Breeding test.</b> Each mouse has many modifying genes of equal effect, inherited from both parents without linkage, plus a normal spread that is not inherited. Tails cannot be shorter than nothing or longer than normal. The starting length, the spread and the heritable share are Fisher and Holt's. Survival falls as e<sup>−c × (share of tail missing)</sup>, a rule of ours.</p></div>
+<div><h2 aria-hidden="true">&nbsp;</h2>
+<p><b>Polymorphism.</b> Recessive 1, one dominant 1 + s, two copies of the same dominant 1 − h, two different dominants 1 − d. The recessive gene settles at (L + s)/(L + 2s), where L is the average loss in pure and double dominants.</p>
+<p><b>Wave of advance.</b> Points half of σ apart along a line. Selection multiplies p/q by e<sup>m</sup>, then offspring scatter normally with standard distance σ. Fisher's equation, with k = σ²/2, is</p>
+<p class="eq">∂p/∂t = k ∂²p/∂x² + mpq</p>
+<p><b>Excess and effect.</b> With gg, Gg and GG as P, 2Q and R, Fisher's recurrence for one generation, followed exactly. The average effect is α = a(P + Q)(Q + R)/(PQ + QR + 2PR).</p>
+<p><b>Chance or selection.</b> Each year 2n genes survive by chance, after any selection, and a catch of Fisher and Ford's size is taken without replacement. Frequencies are turned into angles, p = sin²α, and tested with their covariance matrix. Selection multiplies p/q by a factor drawn afresh each year. They argued for varying selection but gave no rule, so that rule is ours.</p>
+<p><b>Sexual preference.</b> Birds are followed one by one. Offspring average their parents, plus a normal spread that keeps variation steady, in the manner of Fisher's 1918 many-factor inheritance. A hen chooses among the cocks she meets with odds that rise as e<sup>preference × plumage</sup>. That rule is ours, not Fisher's.</p>
+<p class="fine">Only Fisher's own work to 1948 is used, and later theory is left out on purpose. For speed, large samples (more than about 30 expected copies of the rarer gene) use the normal approximation to the binomial.</p></div>
+</div></section>
+
+<section class="band" id="new" style="border-top:1px solid var(--line)"><div class="wrap notes">
+<div><h2>What is new since Fisher 2.0</h2>
+<ul>
+<li><b>Nine simulations instead of one.</b> Fisher 2.0 followed a single gene in a single randomly mating population. That model is kept, with the same arithmetic.</li>
+<li><b>Wider sources.</b> Fisher 2.0 used 1918, 1930 and 1934. Fisher 3.0 adds papers of 1915, 1922 (two), 1928 (two), 1929, 1930 (two more), 1931, 1932, 1934 (two more), 1935, 1936, 1937, 1938, 1939, 1941, 1944 (with S. B. Holt) and 1947 (with E. B. Ford).</li>
+<li><b>A whole species.</b> Many varying factors at once, with Fisher's 1922 error and his 1930 correction side by side.</li>
+<li><b>Genes that change other genes' effects.</b> Dominance is no longer only a fixed setting. It can evolve.</li>
+<li><b>Breeding experiments.</b> Fisher and Holt's selected mice, and Fisher's crosses of domestic poultry with wild jungle fowl.</li>
+<li><b>Many alternatives at one locus.</b> Up to 17 dominants and a recessive, checked against Fisher's wild samples.</li></ul></div>
+<div><h2 aria-hidden="true">&nbsp;</h2><ul>
+<li><b>Geography.</b> A gene now spreads through space as well as time.</li>
+<li><b>Mating that is not random.</b> Self-fertilisation, and choice of mates.</li>
+<li><b>Chance or selection in the wild.</b> Fisher and Ford's moths of 1939 to 1946, with their test rerun on simulated colonies.</li>
+<li><b>The fundamental theorem restated.</b> Fisher's 1941 distinction between average excess and average effect is now modelled, not assumed away.</li>
+<li><b>Single-gene additions.</b> Presets for genetic and genotypic selection (1922) and for mutation against a recessive (1928). Results cite the paper in which each first appeared.</li>
+<li><b>Checks against print.</b> Results are compared with Fisher's published tables of 1930, 1937, 1939, 1941, 1944 and 1947.</li>
+<li><b>Page.</b> Charts show values when you point at them, and settings are remembered separately for each simulation.</li></ul></div>
+</div></section>
+
+<section class="band" id="sources" style="border-top:1px solid var(--line)"><div class="wrap">
+<h2>Sources</h2>
+<ul class="refs" style="max-width:90ch;padding-left:20px">
+<li>Fisher, R. A. 1915. The evolution of sexual preference. <i>Eugenics Review</i> 7: 184-192. No DOI found. PMCID: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2987134/">PMC2987134</a>.</li>
+<li>Fisher, R. A. 1918. The correlation between relatives on the supposition of Mendelian inheritance. <i>Transactions of the Royal Society of Edinburgh</i> 52: 399-433. doi:<a href="https://doi.org/10.1017/S0080456800012163">10.1017/S0080456800012163</a>.</li>
+<li>Fisher, R. A. 1922. On the dominance ratio. <i>Proceedings of the Royal Society of Edinburgh</i> 42: 321-341. doi:<a href="https://doi.org/10.1017/S0370164600023993">10.1017/S0370164600023993</a>.</li>
+<li>Fisher, R. A. 1922. Darwinian evolution of mutations. <i>Eugenics Review</i> 14: 31-34. No DOI found. PMCID: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2942494/">PMC2942494</a>.</li>
+<li>Fisher, R. A. 1928. The possible modification of the response of the wild type to recurrent mutations. <i>American Naturalist</i> 62: 115-126. doi:<a href="https://doi.org/10.1086/280193">10.1086/280193</a>.</li>
+<li>Fisher, R. A. 1928. Two further notes on the origin of dominance. <i>American Naturalist</i> 62: 571-574. doi:<a href="https://doi.org/10.1086/280234">10.1086/280234</a>.</li>
+<li>Fisher, R. A. 1929. The evolution of dominance; reply to Professor Sewall Wright. <i>American Naturalist</i> 63: 553-556. doi:<a href="https://doi.org/10.1086/280289">10.1086/280289</a>.</li>
+<li>Fisher, R. A. 1930. <i>The Genetical Theory of Natural Selection</i>. Oxford: Clarendon Press. doi:<a href="https://doi.org/10.5962/bhl.title.27468">10.5962/bhl.title.27468</a> (first edition, digitised). Reprinted 1999 in a variorum edition, edited by J. H. Bennett, Oxford University Press, <span style="white-space:nowrap">ISBN 978-0-19-850440-5</span>.</li>
+<li>Fisher, R. A. 1930. The distribution of gene ratios for rare mutations. <i>Proceedings of the Royal Society of Edinburgh</i> 50: 204-219. doi:<a href="https://doi.org/10.1017/S0370164600044886">10.1017/S0370164600044886</a>.</li>
+<li>Fisher, R. A. 1930. The evolution of dominance in certain polymorphic species. <i>American Naturalist</i> 64: 385-406. doi:<a href="https://doi.org/10.1086/280325">10.1086/280325</a>.</li>
+<li>Fisher, R. A. 1931. The evolution of dominance. <i>Biological Reviews</i> 6: 345-368. doi:<a href="https://doi.org/10.1111/j.1469-185X.1931.tb01030.x">10.1111/j.1469-185X.1931.tb01030.x</a>.</li>
+<li>Fisher, R. A. 1932. The evolutionary modification of genetic phenomena. <i>Proceedings of the Sixth International Congress of Genetics</i> 1: 165-172. No DOI found.</li>
+<li>Fisher, R. A. 1934. Adaptation and mutations. <i>School Science Review</i> 15: 294-301. No DOI found. Handle: <a href="https://hdl.handle.net/2440/15120">2440/15120</a>.</li>
+<li>Fisher, R. A. 1934. Indeterminism and natural selection. <i>Philosophy of Science</i> 1: 99-117. doi:<a href="https://doi.org/10.1086/286308">10.1086/286308</a>.</li>
+<li>Fisher, R. A. 1934. Professor Wright on the theory of dominance. <i>American Naturalist</i> 68: 370-374. doi:<a href="https://doi.org/10.1086/280555">10.1086/280555</a>.</li>
+<li>Fisher, R. A. 1935. Dominance in poultry. <i>Philosophical Transactions of the Royal Society of London</i> B 225: 197-226. doi:<a href="https://doi.org/10.1098/rstb.1935.0011">10.1098/rstb.1935.0011</a>.</li>
+<li>Fisher, R. A. 1936. The measurement of selective intensity. <i>Proceedings of the Royal Society of London</i> B 121: 58-62, in a discussion on pp. 43-73. doi:<a href="https://doi.org/10.1098/rspb.1936.0052">10.1098/rspb.1936.0052</a>.</li>
+<li>Fisher, R. A. 1937. The wave of advance of advantageous genes. <i>Annals of Eugenics</i> 7: 355-369. doi:<a href="https://doi.org/10.1111/j.1469-1809.1937.tb02153.x">10.1111/j.1469-1809.1937.tb02153.x</a>.</li>
+<li>Fisher, R. A. 1938. Dominance in poultry: feathered feet, rose comb, internal pigment and pile. <i>Proceedings of the Royal Society of London</i> B 125: 25-48. doi:<a href="https://doi.org/10.1098/rspb.1938.0011">10.1098/rspb.1938.0011</a>.</li>
+<li>Fisher, R. A. 1939. Selective forces in wild populations of <i>Paratettix texanus</i>. <i>Annals of Eugenics</i> 9: 109-122. doi:<a href="https://doi.org/10.1111/j.1469-1809.1939.tb02201.x">10.1111/j.1469-1809.1939.tb02201.x</a>.</li>
+<li>Fisher, R. A. 1941. Average excess and average effect of a gene substitution. <i>Annals of Eugenics</i> 11: 53-63. doi:<a href="https://doi.org/10.1111/j.1469-1809.1941.tb02272.x">10.1111/j.1469-1809.1941.tb02272.x</a>.</li>
+<li>Fisher, R. A. and Holt, S. B. 1944. The experimental modification of dominance in Danforth's short-tailed mutant mice. <i>Annals of Eugenics</i> 12: 102-120. doi:<a href="https://doi.org/10.1111/j.1469-1809.1943.tb02313.x">10.1111/j.1469-1809.1943.tb02313.x</a>.</li>
+<li>Fisher, R. A. and Ford, E. B. 1947. The spread of a gene in natural conditions in a colony of the moth <i>Panaxia dominula</i> L. <i>Heredity</i> 1: 143-174. doi:<a href="https://doi.org/10.1038/hdy.1947.11">10.1038/hdy.1947.11</a>.</li>
+</ul>
+<p class="fine" style="max-width:90ch">Several of these papers, the 1915 and 1934 ones especially, also argue for eugenics, and several appeared in eugenics journals. Those passages are not modelled here. The simulations use only the arguments about plants and animals.</p>
+</div></section>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="wrap"><p class="fine" style="margin:0;max-width:90ch">This simulation was created using Claude Opus 5.6 in December 2026 by Professor Joe Cain &lt;<a href="https://profjoecain.net" style="color:inherit">https://profjoecain.net</a>&gt;. It is copyright Joe Cain 2026. This simulation is available to use under Creative Commons CC BY-NC-ND 4.0.</p></div></footer>
+
+<script>
+{
+/* ---------- chance ---------- */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R1=rng(1),spare=null;
+const reseed=s=>{R1=rng(s);spare=null};
+function gauss(){if(spare!==null){const g=spare;spare=null;return g}let a,b,r;do{a=2*R1()-1;b=2*R1()-1;r=a*a+b*b}while(r>=1||r===0);const k=Math.sqrt(-2*Math.log(r)/r);spare=b*k;return a*k}
+function binom(n,p){if(p<=0)return 0;if(p>=1)return n;const fl=p>.5,pp=fl?1-p:p;if(pp<1e-15)return fl?n:0;let x=0;
+ if(n*pp<30){const lq=Math.log(1-pp);let sum=0;for(;;){sum+=Math.ceil(Math.log(1-R1())/lq);if(sum>n)break;x++}}
+ else{x=Math.round(n*pp+Math.sqrt(n*pp*(1-pp))*gauss());x=Math.max(0,Math.min(n,x))}
+ return fl?n-x:x}
+function multinom(n,w){let s=0;for(const v of w)s+=v;const out=[];for(let i=0;i<w.length;i++){const x=i===w.length-1?n:binom(n,s>0?Math.min(1,w[i]/s):0);out.push(x);n-=x;s-=w[i]}return out}
+
+/* ---------- 1. one gene (the Fisher 2.0 model, unchanged) ---------- */
+const wbar=(p,o)=>{const q=1-p;return p*p*o.wAA+2*p*q*o.wAa+q*q*o.waa};
+function sel(p,o){const q=1-p,w=wbar(p,o);return w>0?(p*p*o.wAA+p*q*o.wAa)/w:p}
+function step(p,o){p=p*(1-o.k2)+o.k*(1-p);return Math.min(1,Math.max(0,sel(p,o)))}
+// Fisher's a for a rare A: log of the heterozygote's fitness relative to aa (the Malthusian difference)
+const adv=o=>o.waa>0&&o.wAa>0?Math.log(o.wAa/o.waa):NaN;
+// Chance of ultimate success of one new gene (1930): 2a/(1-e^(-4an))
+function success(a,n){if(!Number.isFinite(a))return NaN;if(Math.abs(4*a*n)<1e-9)return 1/(2*n);return Math.max(0,2*a/(-Math.expm1(-4*a*n)))}
+function branchLimit(c){if(!(c>1))return 0;let x=0;for(let i=0;i<200000;i++){const y=Math.exp(c*(x-1));if(Math.abs(y-x)<1e-13){x=y;break}x=y}return 1-x}
+function runGene(o){reseed(o.seed);const n2=2*o.n,T=o.T,R=o.R,S=Math.min(R,100);
+ const Q=new Float32Array(S*(T+1)),mean=new Float64Array(T+1),H=new Float64Array(T+1),alive=new Float64Array(T+1),det=new Float64Array(T+1),dW=new Float64Array(T+1),VA=new Float64Array(T+1);
+ let d=o.p0;for(let t=0;t<=T;t++){det[t]=d;const w=wbar(d,o),q=1-d,al=d*(o.wAA-o.wAa)+q*(o.wAa-o.waa);VA[t]=w>0?2*d*q*al*al/(w*w):0;dW[t]=w>0?(wbar(sel(d,o),o)-w)/w:0;if(t<T)d=step(d,o)}
+ let fix=0,lost=0,v=0,used=0,pref=false;const fin=new Float64Array(R),tmp=new Float32Array(T+1),slotEnd=new Float64Array(S);
+ // Up to 100 paths are kept for drawing and copying. Where A is lost in most populations, paths in which A survived replace lost ones, so they can be seen.
+ for(let r=0;r<R;r++){let p=o.p0;
+  for(let t=0;t<=T;t++){mean[t]+=p;H[t]+=2*p*(1-p);if(p>0)alive[t]++;tmp[t]=p;
+   if((p===0&&o.k===0)||(p===1&&o.k2===0)){for(let u=t+1;u<=T;u++){mean[u]+=p;if(p>0)alive[u]++;tmp[u]=p}break}
+   if(t<T)p=binom(n2,step(p,o))/n2}
+  fin[r]=p;if(p===1)fix++;else if(p===0)lost++;
+  let slot=-1;if(used<S)slot=used++;else if(p>0){for(let j=0;j<S;j++)if(slotEnd[j]===0){slot=j;pref=true;break}}
+  if(slot>=0){Q.set(tmp,slot*(T+1));slotEnd[slot]=p}}
+ const order=[...Array(S).keys()].sort((i,j)=>(slotEnd[j]>0)-(slotEnd[i]>0));
+ for(let t=0;t<=T;t++){mean[t]/=R;H[t]/=R;alive[t]/=R}
+ for(let r=0;r<R;r++)v+=(fin[r]-mean[T])**2;v/=R;
+ // Fisher's branching calculation (1922; 1930, ch. IV): extinction chance after t generations is f applied t times to 0, f(x)=exp(c(x-1))
+ const c=o.waa>0?o.wAa/o.waa:NaN,r0=Math.round(2*o.n*o.p0);let br=null;
+ if(o.k===0&&r0>=1&&r0<=200&&Number.isFinite(c)){br=new Float64Array(T+1);let x=0;for(let t=0;t<=T;t++){br[t]=1-Math.pow(x,r0);x=Math.exp(c*(x-1))}}
+ return{o,Q,S,order,pref,mean,H,alive,det,dW,VA,fix,lost,v,c,r0,br}}
+
+/* ---------- 2. many factors (1922; 1930, Proc. R. Soc. Edinb.) ---------- */
+const EULER=.5772156649015329;
+const TERM_MUT=[2.24091726,.95377616,.67186362,.50109571,.39976171]; // 1930, table p. 214
+const TERM_DEC=[.81820278,.91676237,.94492344,.95826612,.96663408,.97222535]; // 1930, table p. 212
+// share of the "one mutation a generation" line still standing at gene ratio p, for advantage A=an
+const slope=(p,A)=>Math.abs(A)<1e-6?1-p:Math.expm1(-4*A*(1-p))/Math.expm1(-4*A);
+const varPer=A=>Math.abs(A)<1e-4?1:2*(1/(-Math.expm1(-4*A))-1/(4*A));
+function runMany(o){reseed(o.seed);const N=2*o.n,dec=o.mode==="decay",a=dec?0:o.an/o.n,ea=Math.exp(a),x=[],cnt=new Float64Array(N+1);
+ let T=o.T,cut=false;const guess=dec?o.F:o.M*(2*(EULER+Math.log(N))+.2)*(a>0?2:1),burn=dec?0:6*o.n,cap=Math.max(50,Math.floor(1.2e7/guess)-burn);
+ if(T>cap){T=cap;cut=true}
+ if(dec)for(let i=0;i<o.F;i++)x.push(1+Math.floor(R1()*(N-1)));
+ const V=new Float64Array(T+1),num=new Float64Array(T+1);let ext=0,fix=0,seen=0,d2=0,g2=0;
+ const tally=t=>{let v=0;for(let i=0;i<x.length;i++){const p=x[i]/N;v+=p*(1-p);if(!dec||t>=10)cnt[x[i]]++}V[t]=v;num[t]=x.length;
+  if(!dec||t>=10)seen+=x.length};
+ for(let t=-burn;t<=T;t++){
+  if(t>-burn||!dec){if(t>-burn)for(let i=x.length-1;i>=0;i--){let p=x[i]/N;if(a)p=p*ea/(p*ea+1-p);const y=binom(N,p);if(y===0||y===N){if(t>0){y?fix++:ext++}x[i]=x[x.length-1];x.pop()}else x[i]=y}
+   if(!dec)for(let m=0;m<o.M;m++)x.push(1)}
+  if(t>=0)tally(t)}
+ // ordinates on the z scale: number of factors per unit of z. Classes are pooled until they span 0.3 of z.
+ const pts=[],norm=dec?seen:(T+1)*o.M;let c=0,w=0,th=0,z0=null,zs=0;
+ for(let k=1;k<N;k++){const p=k/N,dz=1/(N*p*(1-p)),z=Math.log(p/(1-p));if(z0===null)z0=z;c+=cnt[k];w+=dz;zs+=z*dz;
+  if(w>=.3||k===N-1){pts.push([zs/w,c/w/norm]);c=w=zs=0;z0=null}
+  if(dec){d2+=cnt[k]*4*p*p*(1-p)**2;g2+=cnt[k]*8*p*(1-p)**3}}
+ const Z=Math.log(N-1),curve=[];for(let i=0;i<=200;i++){const z=-Z+2*Z*i/200,p=1/(1+Math.exp(-z));curve.push([z,dec?p*(1-p):2*slope(p,o.an)])}
+ const term=[];for(let k=1;k<=Math.min(10,N-1);k++)term.push([k,dec?cnt[k]*N/seen:cnt[k]/norm]);
+ const termTh=term.map(([k])=>[k,dec?(TERM_DEC[k-1]??1-1/(6*k)):Math.abs(o.an)<1e-6?(TERM_MUT[k-1]??2/k):2/k*slope(k/N,o.an)/(1-k/N)]);
+ let mv=0,mn=0;for(let t=0;t<=T;t++){mv+=V[t];mn+=num[t]}mv/=T+1;mn/=T+1;
+ return{o,T,cut,dec,V,num,pts,curve,term,termTh,mv,mn,fix,ext,dr:dec?d2/(d2+g2):NaN,made:T*o.M}}
+
+/* ---------- 3. the evolution of dominance (1928, 1930, 1931) ---------- */
+// share of the ancestry of future generations passing through the heterozygote (1928, p. 120)
+const ancestry=(k,v)=>2*k*v/((1-v)*(2-v));
+// Two loci, unlinked. A mutates to a at rate k; each M gene raises the viability of Aa (and aa) by a factor (1+e/2).
+// Returns the rate at which M gains on m, as a share of its rate in a population made up wholly of heterozygotes.
+function twoLocus(k,v,w){const e=.02*(1-v);let P=k/(1-v);if(P>.2)P=.2;let g=[(1-P)/2,(1-P)/2,P/2,P/2]; // AM Am aM am
+ const f=[1,1+e/2,1+e];let rate=0;const G=Math.min(4000,Math.max(80,Math.round(12/(1-v))));
+ for(let t=0;t<G;t++){const u=[g[0]*(1-k),g[1]*(1-k),g[2]+g[0]*k,g[3]+g[1]*k],s=[0,0,0,0];let W=0;
+  for(let i=0;i<4;i++)for(let j=0;j<4;j++){const ai=i>>1,aj=j>>1,na=ai+aj,nM=2-(i&1)-(j&1),fit=(na===0?1:(na===1?v:w)*f[nM])*u[i]*u[j];W+=fit;
+   s[i]+=fit/2;s[(ai<<1)|(j&1)]+=fit/2}
+  // the average of the parental and the recombined gamete, halved over the two orders of (i,j)
+  const M0=g[0]+g[2],m0=g[1]+g[3];g=s.map(q=>q/W);rate=Math.log((g[0]+g[2])/(g[1]+g[3]))-Math.log(M0/m0);
+  // hold M near one half so that its own frequency does not enter
+  const M=g[0]+g[2];g[0]*=.5/M;g[2]*=.5/M;g[1]*=.5/(1-M);g[3]*=.5/(1-M)}
+ const full=Math.log((1+3*e/4)/(1+e/4));return rate/full}
+// Generations for the heterozygote's viability to rise from v0. In a population wholly of heterozygotes the shortfall 1-v closes by the share r each generation.
+function modify(o,v0,expo){const goal=.999,ts=[0],vs=[v0];let v=v0,t=0;
+ for(let i=0;i<500&&v<goal;i++){const d=Math.min((1-v)*.02+.0005,1e-5*1.25**i,goal-v),m=v+d/2;t+=d/(expo(m)*o.r*(1-m));v+=d;ts.push(t);vs.push(v)}
+ return{ts,vs,t}}
+function runDom(o){const expo=o.kase==="mut"?v=>ancestry(o.k,v):o.kase==="poly"?()=>o.share:()=>1;
+ const paths=[...new Set([o.v0,.99,.9,.5,.1])].map(v0=>({v0,...modify(o,v0,expo)}));
+ const pts=[],line=[];const cap=v=>Math.min(1,ancestry(o.k,v));
+ for(let i=0;i<=120;i++){const v=.02+.979*i/120;line.push([v,cap(v)])}
+ if(o.kase==="mut")for(const v of[.05,.1,.2,.3,.4,.5,.6,.7,.8,.9,.95,.99])pts.push([v,twoLocus(o.k,v,Math.max(0,2*v-1))]);
+ return{o,paths,pts,line,F:expo(o.v0),two:o.kase==="mut"?twoLocus(o.k,o.v0,Math.max(0,2*o.v0-1)):NaN,back:o.kase==="fowl"?(reseed(1935),[backcross(1,6,1500),backcross(4,6,1500)]):null}}
+
+/* ---------- 4. polymorphism in grouse locusts (1930, 1931, 1939) ---------- */
+const SITES=[["Tynan",1219,22.928,14],["Irish Creek",1076,24.261,12],["Canvassback Lake",782,22.751,17],["Kerrville",295,14.110,6],["Tamos",146,1.363,2],["Topila",126,.594,1]];
+const polyL=(o,K)=>(o.h+(K-1)*o.d)/K;
+// if pure dominants suffer less than doubles, only one dominant can last, so the balance is that of a single dominant
+const polyEq=o=>{const L=polyL(o,o.h<o.d?1:o.K);return L+2*o.s>0?(L+o.s)/(L+2*o.s):NaN};
+function runPoly(o){reseed(o.seed);const K=o.K,T=o.T,X=[];for(let i=0;i<=K;i++)X.push(new Float64Array(T+1));
+ let x=[1-K*o.x0];for(let i=0;i<K;i++)x.push(o.x0);
+ for(let t=0;t<=T;t++){for(let i=0;i<=K;i++)X[i][t]=x[i];if(t===T)break;
+  const p0=x[0],w=[p0*(p0+(1-p0)*(1+o.s))];for(let i=1;i<=K;i++)w.push(x[i]*(p0*(1+o.s)+x[i]*(1-o.h)+(1-p0-x[i])*(1-o.d)));
+  x=multinom(2*o.n,w).map(c=>c/(2*o.n))}
+ // adults collected in the last generation, counted as Fisher counted them
+ const p0=x[0],cls=[p0*p0];let two=0;for(let i=1;i<=K;i++){cls.push(2*p0*x[i]*(1+o.s)+x[i]*x[i]*(1-o.h));for(let j=1;j<i;j++)two+=2*x[i]*x[j]*(1-o.d)}cls.push(two);
+ const rows=SITES.map(([name,n,fe,fo])=>{let E=0,O=0,reps=300;for(let r=0;r<reps;r++){const c=multinom(n,cls),rec=c[0],obs=c[K+1];let s=0,one=0;for(let i=1;i<=K;i++){one+=c[i];s+=Math.sqrt(rec+c[i])}
+   E+=(s-(K-1)*Math.sqrt(rec))**2-rec-one;O+=obs}return{name,n,fe,fo,E:E/reps,O:O/reps}});
+ return{o,X,rows,eq:polyEq(o),left:x.slice(1).filter(v=>v>0).length,x}}
+
+/* ---------- 5. the wave of advance (1937) ---------- */
+// p and x (in units of lambda, from the effective centre): Fisher's Table IV
+const WAVE=[[.01,7.4061],[.02,6.6817],[.05,5.3693],[.1,4.2485],[.15,3.5053],[.2,2.9167],[.25,2.4101],[.3,1.9518],[.35,1.5224],[.4,1.1093],[.45,.7031],[.5,.2958],[.55,-.1203],[.6,-.5536],[.65,-1.0139],[.7,-1.5147],[.75,-2.0754],[.8,-2.7276],[.85,-3.5293],[.9,-4.6097],[.95,-6.3796],[.98,-8.6479],[.99,-10.348]];
+function runWave(o){reseed(o.seed);const m=o.m,s=o.sig,D=s/2,lam=s/Math.sqrt(2*m),vmin=s*Math.sqrt(2*m),c=o.start==="edge"?1:o.c,v=vmin*(c+1/c)/2;
+ let T=o.T,cut=false;const size=T=>{const left=Math.ceil((o.start==="edge"?18:18/Math.min(1,c))*lam/D),right=Math.ceil((v*T+26*lam/Math.min(1,c))/D);return[left,right]};
+ const cost=T=>{const[l,r]=size(T);return(l+r)*T*(o.n>0?3:1)};while(cost(T)>1.4e7&&T>20){T=Math.floor(T*.9);cut=true}
+ const[l,r]=size(T),W=l+r+1,ker=[];let ks=0;for(let j=-10;j<=10;j++){const w=Math.exp(-j*j/8);ker.push(w);ks+=w}for(let j=0;j<21;j++)ker[j]/=ks;
+ let p=new Float64Array(W),q=new Float64Array(W);const em=Math.exp(m);
+ for(let i=0;i<W;i++){const X=(i-l)*D;p[i]=o.start==="edge"?(i<=l?1:0):1/(1+Math.exp(c*X/lam))}
+ const every=Math.max(1,Math.floor(T/200)),tt=[],pos=[],snaps=[],shots=8;
+ const centre=()=>{for(let i=W-1;i>0;i--)if(p[i]<.5&&p[i-1]>=.5)return(i-1-l+(p[i-1]-.5)/(p[i-1]-p[i]))*D;return NaN};
+ for(let t=0;t<=T;t++){if(t%every===0||t===T){tt.push(t);pos.push(centre())}
+  if(snaps.length<=shots&&t>=Math.round(T*snaps.length/shots))snaps.push({t,p:Float32Array.from(p)});
+  if(t===T)break;
+  for(let i=0;i<W;i++){const a=p[i]*em;q[i]=p[i]===1?1:a/(a+1-p[i])}
+  for(let i=0;i<W;i++){let z=0;if(i>9&&i<W-10)for(let j=0;j<21;j++)z+=ker[j]*q[i+j-10];else for(let j=0;j<21;j++)z+=ker[j]*q[Math.max(0,Math.min(W-1,i+j-10))];
+   p[i]=o.n>0?binom(2*o.n,Math.min(1,z))/(2*o.n):Math.min(1,z)}}
+ const span=Math.max(2,Math.round(tt.length/12)),sp=[];for(let i=span;i<tt.length;i++)sp.push([(tt[i]+tt[i-span])/2,(pos[i]-pos[i-span])/(tt[i]-tt[i-span])]);
+ const h=Math.floor(tt.length/2),L=tt.length-1,late=(pos[L]-pos[h])/(tt[L]-tt[h]);
+ let het=0,front=0,behind=0;for(let i=0;i<W;i++)het+=2*p[i]*(1-p[i])*D;
+ const X0=pos[L],form=[];for(let i=0;i<W;i++){const x=((i-l)*D-X0)/lam+.2958;if(x>-12&&x<10)form.push([x,p[i]])}
+ return{o,T,cut,D,l,W,lam,vmin,v,c,tt,pos,snaps,sp,late,het,form}}
+
+/* ---------- 6. average excess and average effect: the self-fertilising gene (1941) ---------- */
+// P, 2Q, R are gg, Gg, GG. gg seed is all open-pollinated, Gg half selfed, GG all selfed; every plant gives its full share of open pollen.
+const SELF_TABLE=[[.83131837,.05899889,.05068385],[.78115069,.07509008,.06866915],[.71977318,.09369385,.09283912],[.64704364,.11397764,.12500108],[.56427809,.13430365,.16711461],[.47468131,.15219369,.22093131],[.38331747,.16465458,.28737337],[.29635435,.16896240,.36575125],[.21942404,.16370543,.45314510],[.15635435,.14953083,.54458399],[.10807882,.12902935,.63386248],[.07318066,.10574090,.71533754],[.04898849,.08291398,.78518355],[.03265848,.06272038,.84190076],[.02178611,.04613197,.88594995],[.01457927,.03321920,.91898233],[.00979558,.02355080,.94310282]];
+const selfStep=(P,Q,R)=>{const g=Q+R,h=P+Q;return[P*h+Q/4+Q/2*h,0,R+Q/4+Q/2*g]}; // gg and GG among seed; Gg is the rest
+function excess(P,Q,R,P2,Q2,R2){const a=Math.log((Q2+R2)/(P2+Q2))-Math.log((Q+R)/(P+Q)),k=(P+Q)*(Q+R)/(P*Q+Q*R+2*P*R);return[a,a*k]}
+function runSelf(o){reseed(o.seed);const T=o.T,N=o.n;let P,Q,R;
+ if(o.start==="table")[P,Q,R]=SELF_TABLE[0];else if(o.start==="one"&&N>0){P=1-1/N;Q=.5/N;R=0}else{const g=o.g0;P=(1-g)**2;Q=g*(1-g);R=g*g}
+ const st=[[P,Q,R]],ae=[];let x=[P,Q,R],lost=false;
+ for(let t=0;t<T;t++){const[a,,c]=selfStep(...x);let nx=[a,(1-a-c)/2,c];const e=x[1]+x[2]>0&&x[0]+x[1]>0?excess(...x,...nx):[NaN,NaN];ae.push(e);
+  if(N>0){const m=multinom(N,[nx[0],Math.max(0,2*nx[1]),nx[2]]);nx=[m[0]/N,m[1]/N/2,m[2]/N]}
+  x=nx;st.push(x)}
+ // many repeats of a single new gene, to see how often it takes hold in a finite stand
+ let kept=NaN;if(o.start==="one"&&N>0){kept=0;const reps=400;for(let r=0;r<reps;r++){let y=[1-1/N,.5/N,0];for(let t=0;t<200;t++){const[a,,c]=selfStep(...y);const m=multinom(N,[a,Math.max(0,1-a-c),c]);y=[m[0]/N,m[1]/N/2,m[2]/N];if(y[1]+y[2]===0)break;if(y[1]+y[2]>.5)break}if(y[1]+y[2]>0)kept++}kept/=reps}
+ return{o,T,st,ae,kept}}
+
+/* ---------- 7. sexual preference (1915; 1930, ch. VI) ---------- */
+function runPref(o){reseed(o.seed);const N=2*Math.round(o.n/2),h=N/2,T=o.T,runs=[];let short=0,stop=T;
+ for(let r=0;r<o.R;r++){let t=new Float64Array(N),y=new Float64Array(N);for(let i=0;i<N;i++){t[i]=gauss();y[i]=o.y0+gauss()*o.sy}
+  const mt=[],my=[],al=[];
+  for(let g=0;g<=T;g++){let a=0,b=0;for(let i=0;i<N;i++){a+=t[i];b+=y[i]}mt.push(a/N);my.push(b/N);
+   const live=[],ok=new Uint8Array(h);for(let i=0;i<h;i++){const d=(t[i]-o.opt)/o.om;if(R1()<Math.exp(-d*d/2)){live.push(i);ok[i]=1}}al.push(live.length/h);
+   if(g===T)break;if(live.length<2||Math.abs(a/N)>1e4){stop=Math.min(stop,g);short++;break}
+   const nt=new Float64Array(N),ny=new Float64Array(N),c=new Int32Array(o.su),w=new Float64Array(o.su);
+   for(let k=0;k<N;k++){const f=h+Math.floor(R1()*h);let mx=-Infinity,m=0;
+    // she would meet o.su males, but those that natural selection has removed are missing
+    for(let j=0;j<o.su;j++){const i=Math.floor(R1()*h);if(!ok[i])continue;c[m]=i;w[m]=y[f]*t[i];if(w[m]>mx)mx=w[m];m++}
+    if(!m){c[0]=live[Math.floor(R1()*live.length)];w[0]=mx=0;m=1}
+    let s=0;for(let j=0;j<m;j++){w[j]=Math.exp(w[j]-mx);s+=w[j]}let u=R1()*s,j=0;while(j<m-1&&(u-=w[j])>0)j++;const d=c[j];
+    nt[k]=(t[f]+t[d])/2+gauss()*Math.SQRT1_2;ny[k]=(y[f]+y[d])/2+gauss()*o.sy*Math.SQRT1_2}
+   t=nt;y=ny}
+  runs.push({mt,my,al})}
+ const avg=k=>{const out=[];for(let g=0;g<=T;g++){const v=runs.filter(r=>r[k].length>g).map(r=>r[k][g]);if(v.length<runs.length)break;out.push(v.reduce((a,b)=>a+b,0)/v.length)}return out};
+ return{o,runs,mt:avg("mt"),my:avg("my"),al:avg("al"),short,stop}}
+
+/* ---------- 8. chance or selection: the scarlet tiger moth (Fisher and Ford 1947) ---------- */
+// year, dominula, medionigra, bimacula: Table 1. Numbers breeding from 1941: midpoints of Table 15.
+const MOTH=[[1939,184,37,2],[1940,92,24,1],[1941,400,59,2],[1942,183,22,0],[1943,239,30,0],[1944,452,43,1],[1945,326,44,2],[1946,905,78,3]];
+const MOTH_N=[1000,1000,2250,1600,1000,5500,4000,7000];
+const mothP=MOTH.map(([,a,b,c])=>(b+2*c)/(2*(a+b+c))),mothS=MOTH.map(([,a,b,c])=>2*(a+b+c));
+const angle=p=>Math.asin(Math.sqrt(p));
+function inverse(A){const n=A.length,M=A.map((r,i)=>[...r,...r.map((_,j)=>+(i===j))]);
+ for(let i=0;i<n;i++){let k=i;for(let r=i+1;r<n;r++)if(Math.abs(M[r][i])>Math.abs(M[k][i]))k=r;[M[i],M[k]]=[M[k],M[i]];const d=M[i][i];for(let j=0;j<2*n;j++)M[i][j]/=d;
+  for(let r=0;r<n;r++)if(r!==i){const q=M[r][i];if(q)for(let j=0;j<2*n;j++)M[r][j]-=q*M[i][j]}}
+ return M.map(r=>r.slice(n))}
+// Fisher and Ford's covariance matrix (p. 169) with 1939 as origin, for N[i] genes breeding in year i; chi-squared does not depend on the origin
+function mothTest(N){const C=N.map((_,i)=>N.map((_,j)=>{let v=i===j?1/mothS[i]-1/N[i]:0;for(let t=1;t<=Math.min(i,j);t++)v+=1/N[t];return v})),W=inverse(C),A=W.map(r=>r.reduce((a,b)=>a+b,0)),sA=A.reduce((a,b)=>a+b,0);
+ return p=>{const a=p.map(angle);let q=0,s=0;for(let i=0;i<8;i++){s+=A[i]*a[i];for(let j=0;j<8;j++)q+=a[i]*W[i][j]*a[j]}return 4*(q-s*s/sA)}}
+// genes of the rarer kind in a catch of n genes from N, of which K are of that kind, caught without replacement
+function catchGenes(N,K,n){if(n>N/2)return K-catchGenes2(N,K,N-n);return catchGenes2(N,K,n)}
+function catchGenes2(N,K,n){const m=n*K/N;if(n*Math.min(K,N-K)/N>30)return Math.max(0,Math.min(n,K,Math.round(m+Math.sqrt(m*(1-K/N)*(N-n)/(N-1))*gauss())));let a=K,b=n;if(a>b){a=n;b=K}let x=0;for(let i=0;i<a;i++)if(R1()*(N-i)<b-x)x++;return x}
+// chance that chi-squared with 7 degrees of freedom exceeds x
+function chi7(x){const g=t=>Math.pow(t,2.5)*Math.exp(-t/2)/(Math.pow(2,3.5)*3.3233509704478426);let s=0;const n=400,h=Math.max(x,1e-9)/n;for(let i=0;i<=n;i++)s+=g(i*h)*(i===0||i===n?1:i%2?4:2);return Math.max(0,1-s*h/3)}
+const chi7d=x=>Math.pow(x,2.5)*Math.exp(-x/2)/(Math.pow(2,3.5)*3.3233509704478426);
+function mothRun(N,p0,mean,sd){const out=[];let K=Math.round(p0*N[0]);
+ for(let i=0;i<8;i++){if(i){const e=Math.exp(mean+(sd?sd*gauss():0)),p=K/N[i-1];K=binom(N[i],p*e/(p*e+1-p))}out.push(catchGenes(N[i],K,mothS[i])/mothS[i])}
+ return out}
+function runMoth(o){reseed(o.seed);const N=o.num==="est"?MOTH_N.map(n=>2*n):Array(8).fill(2*o.n),test=mothTest(N),obs=test(mothP),runs=[],chi=[];
+ for(let r=0;r<o.R;r++){const p=mothRun(N,o.p0,o.mean,o.sd);chi.push(test(p));if(r<60)runs.push(p)}
+ const hit=chi.filter(c=>c>=obs).length/o.R,hi=chi.filter(c=>c>=18.475).length/o.R,pow=[];
+ for(const sd of[0,.05,.1,.15,.2,.25,.3,.4,.5,.6]){let h=0;const reps=600;for(let r=0;r<reps;r++)if(test(mothRun(N,o.p0,0,sd))>=obs)h++;pow.push([sd,h/reps])}
+ return{o,N,obs,runs,chi,hit,hi,pow}}
+
+/* ---------- 9. selecting for dominance: the short-tailed mice (Fisher and Holt 1944) ---------- */
+// parents' excess over the mice available, and progeny's excess, in mm, in the direction selected: Tables 6 and 7
+const MICE_LONG=[[9.56,5.08],[7.56,6.72],[4.53,7.2],[8.53,4.62],[9.5,-2.19],[10.26,5.16],[10.26,4.76],[3,.4],[8.5,-1.6],[8.95,2.07],[3.5,-3.82],[7.7,.7],[7,2.5],[7,0]];
+const MICE_SHORT=[[3.33,1.48],[6.03,-3.47],[10.03,-3.63],[4.14,3.64],[4.14,3.14],[-1.77,.79],[2.23,1.9],[.45,-9.05],[3.44,-5.16],[1.94,-4.56],[1.44,.79],[5.2,1.2],[6.26,4.38]];
+const TAIL={start:33.44,normal:64.8,v:75.261}; // mm: Table 6, first row; normal sibs, p. 113; variance, p. 112
+const slopeOf=q=>{let a=0,b=0;for(const[s,r]of q){a+=s*r;b+=s*s}return b?a/b:NaN};
+function mouseLine(o,dir){const L=o.L,eff=Math.sqrt(2*o.h*TAIL.v/L),se=Math.sqrt((1-o.h)*TAIL.v),mean=[],va=[],resp=[];
+ const base=()=>{const g=new Uint8Array(L);for(let i=0;i<L;i++)g[i]=R1()<.5?1:0;return g};
+ const gamete=p=>{if(!p||o.out>0&&R1()<o.out)return base();const g=new Uint8Array(L);for(let i=0;i<L;i++)g[i]=p[R1()<.5?0:1][i];return g};
+ let par=null,last=null,chosen=0;
+ for(let t=0;t<=o.T;t++){const mice=[];
+  for(let k=0,tries=0;k<o.M;tries++){const a=par?par[Math.floor(R1()*par.length)]:null,z=[gamete(a&&a[0].g),gamete(a&&a[1].g)];let c=0;for(let i=0;i<L;i++)c+=z[0][i]+z[1][i];
+   const x=Math.min(TAIL.normal,Math.max(0,TAIL.start+eff*(c-L)+se*gauss()));if(o.c>0&&tries<200*o.M&&R1()>Math.exp(-o.c*(1-x/TAIL.normal)))continue;mice.push({g:z,x});k++}
+  let m=0;for(const q of mice)m+=q.x;m/=o.M;mean.push(m);
+  let v=0;for(let i=0;i<L;i++){let c=0;for(const q of mice)c+=q.g[0][i]+q.g[1][i];const p=c/(2*o.M);v+=2*p*(1-p)*eff*eff}va.push(v);
+  if(t)resp.push([chosen,dir*(m-last)]);
+  const best=mice.slice().sort((a,b)=>dir*(b.x-a.x)).slice(0,2*o.pairs);chosen=dir*(best.reduce((s,q)=>s+q.x,0)/best.length-m);last=m;
+  // pair the chosen mice at random
+  for(let i=best.length-1;i>0;i--){const j=Math.floor(R1()*(i+1));[best[i],best[j]]=[best[j],best[i]]}par=[];for(let i=0;i<best.length;i+=2)par.push([best[i],best[i+1]]);
+  if(t===o.T)par.x=mice.map(q=>q.x)}
+ return{mean,va,resp,x:par.x}}
+function runMice(o){reseed(o.seed);const up=[],dn=[];for(let r=0;r<o.R;r++){up.push(mouseLine(o,1));dn.push(mouseLine(o,-1))}
+ const avg=(q,k)=>q[0][k].map((_,t)=>q.reduce((s,l)=>s+l[k][t],0)/q.length);
+ let apart=0;for(let r=0;r<o.R;r++)if(Math.min(...up[r].x)>Math.max(...dn[r].x))apart++;
+ return{o,up,dn,mu:avg(up,"mean"),md:avg(dn,"mean"),vu:avg(up,"va"),vd:avg(dn,"va"),bu:slopeOf(up.flatMap(l=>l.resp)),b1:slopeOf([...up,...dn].map(l=>l.resp[0])),bd:slopeOf(dn.flatMap(l=>l.resp)),su:up.flatMap(l=>l.resp).reduce((s,q)=>s+q[0],0)/(o.R*o.T),sd:dn.flatMap(l=>l.resp).reduce((s,q)=>s+q[0],0)/(o.R*o.T),apart:apart/o.R}}
+
+/* ---------- crossing back to the wild (poultry, 1935, 1938) ---------- */
+// share of ancestry from the domestic breed after each cross to wild cocks. pick=1: any bird carrying the gene; pick>1: the most marked of that many.
+function backcross(pick,crosses,reps){const L=40,out=new Float64Array(crosses+1);
+ for(let r=0;r<reps;r++){let g=new Uint8Array(L).fill(1);out[1]+=.5; // first cross: one domestic gene at every locus
+  for(let c=2;c<=crosses;c++){let best=null,bs=-1/0;for(let b=0;b<pick;b++){const h=new Uint8Array(L);let n=0;for(let i=0;i<L;i++)if(g[i]&&R1()<.5){h[i]=1;n++}const s=n+gauss()*Math.sqrt(L)/2;if(s>bs){bs=s;best=h}}
+   g=best;out[c]+=g.reduce((a,b)=>a+b,0)/(2*L)}}
+ return[...out].slice(1).map((v,i)=>[i+1,v/reps])}
+
+/* ---------- small helpers ---------- */
+const $=id=>document.getElementById(id);
+const f=(x,d=3)=>Number.isFinite(x)?(Math.abs(x)>=1e-3||x===0?x.toFixed(d):x.toExponential(1)).replace(/-/g,"−"):"–";
+const big=x=>!Number.isFinite(x)?"–":x>=1e12?(x/1e12).toLocaleString("en-GB",{maximumSignificantDigits:3})+" million million":x>=1e9?(x/1e9).toPrecision(3)+" thousand million":x>=1e6?(x/1e6).toPrecision(3)+" million":Math.round(x).toLocaleString("en-GB");
+const pc=(x,d=1)=>Number.isFinite(x)?(100*x).toFixed(d)+"%":"–";
+const li=(b,t)=>`<b>${b}</b> ${t}`;
+const oneIn=x=>x>0?(x>.5?"nearly every individual":"1 in "+big(1/x)):"–";
+
+/* ---------- the nine models: controls, presets, pictures and checks ---------- */
+const N=(k,label,min,max,def,note,o={})=>({k,label,min,max,def,note,...o});
+const SEED=N("seed","Random seed",1,2147483647,1930,"Any whole number from 1 up. Same seed, same result.",{int:1});
+const M=[];
+
+M.push({id:"gene",tab:"One gene",title:"One gene in one population",src:"1922, 1930, 1936, 1941",
+lede:["One locus, two genes (A and a). Each pale line is one population in which <i>n</i> individuals breed each generation. Every generation, mutation and selection nudge the frequency <i>p</i> of gene A, then the chance survival of 2<i>n</i> genes into the next generation makes it wander.","This is the Fisher 2.0 model. Its arithmetic is unchanged, so an old seed gives an old result."],
+groups:[["Population",[N("n",'Number breeding, <i>n</i>',2,1e6,1000,"Whole number from 2 to 1,000,000. Fisher counts individuals as they reach breeding age, in the generation when numbers are lowest.",{int:1}),
+ {k:"start",label:"Start with",opts:[["freq","A chosen frequency"],["one","One new mutant gene"]],def:"one"},
+ N("p0",'Starting frequency, <i>p</i>₀',0,1,.0005,"Between 0 and 1. One new mutant means p₀ = 1/2n.",{off:o=>o.start==="one"})]],
+["Selection",[N("wAA","Fitness of AA",0,10,1.0201,"Between 0 and 10."),N("wAa","Fitness of Aa",0,10,1.01,"Between 0 and 10."),N("waa","Fitness of aa",0,10,1,"Between 0 and 10. Fitnesses are relative numbers of offspring, Fisher's ratio a : b : c. Dominance is set by where Aa sits between AA and aa.")]],
+["Mutation",[N("k",'Mutation a→A, <i>k</i>',0,.5,0,"Between 0 and 0.5."),N("k2","Mutation A→a",0,.5,0,"Between 0 and 0.5, per gene per generation. Fisher thought 1 in 1,000,000 typical (1928, 1934).")]],
+["Display and run",[{k:"scale",label:"Scale for the main chart",opts:[["p","p, share of genes"],["z","z = log(p/q)"],["t","θ, where cos θ = 1 − 2p"]],def:"p",redraw:1,note:"On the log scale z, steady selection is a straight line. On the angle θ, chance wandering is the same size at every frequency."},
+ N("T","Generations",1,20000,1500,"Whole number from 1 to 20,000.",{int:1}),N("R","Replicate populations",1,5000,3000,"Whole number from 1 to 5,000; replicates × generations is capped at 10 million. Up to 60 are drawn.",{int:1}),SEED]]],
+derived(o){const a=adv(o);let s=Number.isFinite(a)?`Fisher's advantage of A while rare, a = log(Aa/aa) = ${f(a,4)}; an = ${f(a*o.n,2)}.`:"";const b=o.wAa;
+ if((b>o.wAA&&b>o.waa)||(b<o.wAA&&b<o.waa)){const pq=(b-o.waa)/(b-o.wAA);s+=` Equilibrium p = ${f(pq/(1+pq))} (${b>o.wAA?"stable":"unstable"}).`}return s},
+presets:[["One favourable mutant, 1% advantage (1930)",{}],
+["One neutral mutant: survival near 2/t",{wAA:1,wAa:1,T:400,R:4000}],
+["One harmful mutant, an = −1",{n:500,wAA:.996,wAa:.998,T:400,R:4000}],
+["Chance survival alone: decay by 1/2n",{n:50,start:"freq",p0:.5,wAA:1,wAa:1,scale:"t",T:200,R:200}],
+["Genetic selection: a straight line on z (1922)",{n:10000,start:"freq",p0:.01,wAA:1.1025,wAa:1.05,scale:"z",T:200,R:30}],
+["Genotypic selection: A fully dominant (1922)",{n:10000,start:"freq",p0:.01,wAA:1.05,wAa:1.05,scale:"z",T:800,R:30}],
+["Large species: selection rules (the gas analogy)",{n:100000,start:"freq",p0:.05,wAA:1.02,wAa:1.01,T:800,R:30}],
+["Stable ratio, fitnesses 5 : 6 : 4 (1922, 1930)",{n:200,start:"freq",p0:.05,wAA:5,wAa:6,waa:4,T:300,R:40}],
+["Mutation against selection, p(1 − v) = k (1928)",{n:1e6,start:"freq",p0:0,wAA:.98,wAa:.99,k:1e-5,scale:"z",T:1500,R:20}],
+["Mutation against a recessive, p²(1 − w) = k (1928)",{n:1e6,start:"freq",p0:0,wAA:.5,wAa:1,k:1e-5,scale:"z",T:1500,R:20}],
+["Favourable recessive",{start:"freq",p0:.02,wAA:1.05,wAa:1,T:1500,R:60}]],
+fix(o){if(!(o.wAA+o.wAa+o.waa>0))o.wAA=o.wAa=o.waa=1;if(o.start==="one")o.p0=1/(2*o.n);o.cut=false;if(o.R*o.T>1e7){o.R=Math.max(1,Math.floor(1e7/o.T));o.cut=true}},
+run:runGene,
+charts:[["","Gene frequency over generations"],["Chance of survival of the gene","Share of replicates in which gene A is still present, on a log scale, against Fisher's calculation for a gene whose carriers leave Poisson numbers of offspring. Dots: his chance of ultimate success, 2a/(1 − e<sup>−4an</sup>)."],["The fundamental theorem","Along the path with no chance survival: the rise in mean fitness each generation, as a share of mean fitness, against the genetic variance in fitness."]],
+draw(D){const {o,Q,S,mean,det,alive,br,r0,dW,VA,order}=D,T=o.T,xs={n:T+1,x:i=>i};
+ const X={lo:0,hi:T,lab:"generation"},{tf,y}=scaleOf(o),bg=[];for(let i=0;i<Math.min(S,60);i++){const off=order[i]*(T+1);bg.push({...xs,y:t=>tf(Q[off+t]),c:"--rep",w:1.3})}
+ const val=o.scale==="p"?v=>f(v):undefined;
+ plot(0,{x:X,y,series:[...bg,{...xs,y:t=>tf(det[t]),c:"--th",w:2.5,dash:[7,5],name:"No chance survival (n infinite)",val:t=>"p = "+f(det[t],4)},{...xs,y:t=>tf(mean[t]),c:"--ink",w:3,name:"Mean of all replicates",val:t=>"p = "+f(mean[t],4)}]});
+ key(0,[["r","Replicate populations"],["s","Mean of all replicates"],["t","Expected path with no chance survival (n infinite)"]]);
+ const u=r0===1&&o.k===0?success(adv(o),o.n):NaN;let mn=1;for(let t=0;t<=T;t++)if(alive[t]>0)mn=Math.min(mn,alive[t]);if(br)mn=Math.min(mn,br[T]||1);if(u>0)mn=Math.min(mn,u);
+ const ss=[];if(u>0)ss.push({n:2,x:i=>i*T,y:()=>u,c:"--th",w:2.5,dash:[2,5],cap:"round",name:"Ultimate success, finite n"});if(br)ss.push({...xs,y:t=>br[t],c:"--th",w:2.5,dash:[7,5],name:"Fisher's calculation"});ss.push({...xs,y:t=>alive[t],c:"--ink",w:2.5,name:"Simulated"});
+ plot(1,{x:X,y:logAxis(mn,1,"share with A present"),series:ss,fmt:v=>f(v,4)});
+ key(1,[["s","Simulated"],br&&["t",`Fisher's Poisson calculation${r0>1?` (${r0} starting copies)`:""}`],u>0&&["d","Ultimate success, finite n"],!br&&["","Fisher's calculation applies to a rare gene with no mutation."]]);
+ let m=0;for(let t=0;t<=T;t++)m=Math.max(m,dW[t],VA[t]);
+ plot(2,m?{x:X,y:linAxis(0,m,"per generation"),series:[{...xs,y:t=>dW[t],c:"--ink",w:2.5,name:"Rise in mean fitness"},{...xs,y:t=>VA[t],c:"--th",w:2.5,dash:[7,5],name:"Genetic variance"}],fmt:v=>f(v,5)}:{empty:"No selection: both are zero."});key(2,m?[["s","Rise in mean fitness"],["t","Genetic variance in fitness"]]:[])},
+report(D){const {o,mean,H,alive,det,VA,dW,fix,lost,v,c,r0}=D,T=o.T,R=o.R,a=adv(o),an=a*o.n,neutral=o.wAA===o.wAa&&o.wAa===o.waa,mut=o.k>0||o.k2>0,C=[];
+ const st=[[f(mean[T]),"mean p at generation "+T],[f(det[T]),"expected p with no chance survival"],[`${fix} / ${lost}`,`A fixed / A lost, of ${R} populations`],[f(alive[T]),"share of populations where A survives"],[f(H[T]),"mean heterozygosity 2pq at the end"]];
+ if(neutral&&!mut){C.push(li("Variance decays by one part in 2n each generation","(1930, Proc. R. Soc. Edinb., p. 206). Expected heterozygosity at the end, "+f(H[0])+" × e<sup>−t/2n</sup> = "+f(H[0]*Math.exp(-T/(2*o.n)))+". Observed: "+f(H[T])+"."));C.push(li("No selection, no change expected.",`The mean of p should stay near p₀ = ${f(o.p0)}. Observed: ${f(mean[T])}.`))}
+ else C.push(li("Mean against the no-drift path.",`With n = ${o.n.toLocaleString("en-GB")} breeding, chance survival can pull the mean away from the purple dashed line, most when an is small or A is rare. Mean ${f(mean[T])} against ${f(det[T])}.`));
+ if(r0===1&&o.k===0){const u=success(a,o.n),bl=branchLimit(c);
+  C.push(li("Chance of ultimate success of one new mutant",`(1930, Proc. R. Soc. Edinb., p. 216). Fisher's 2a/(1 − e<sup>−4an</sup>) = ${f(u,4)}${neutral?" (1/2n when neutral)":""}${c>1?`; in an unlimited population, solving x = e<sup>c(x−1)</sup> gives ${f(bl,4)}`:""}. Observed: A still present in ${f(alive[T],4)} of populations and fixed in ${f(fix/R,4)}${R<2/Math.max(u,1e-9)?". Too few replicates to see this well; raise the number of replicates":""}.${alive[T]>fix/R+1e-12?` Populations still carrying A at generation ${T} will, in the long run, lose it or fix it; Fisher's figure is the long-run share.`:""}`));
+  if(a>0&&o.n>=100){const E=Math.exp(a)-1,dr=k=>{let m=0,v=0;const B=4000,big=1e12;for(let i=0;i<B;i++){const x=binom(big,k*(1+E)/big)-k;m+=x;v+=x*x}m/=B;return[m,Math.sqrt(v/B-m*m)]},[m1,s1]=dr(100),[m2,s2]=dr(1e6);
+   C.push(li("First chance, then selection",`(1922, <i>Eugenics Review</i>, p. 34). Fisher's example was an advantage of 1%. At 100 copies the average gain is 1 a generation, give or take 10, so luck rules. At 1,000,000 it is 10,000, give or take 1,000, so the rise is almost certain. With your advantage of ${pc(E)}, 4,000 simulated generations give ${f(m1,1)} ± ${f(s1,1)} at 100 copies, and ${big(m2)} ± ${big(s2)} at 1,000,000.`))}
+  if(neutral){const tt=Math.min(T,Math.round(o.n/4));if(tt>0)C.push(li("A neutral gene survives t generations with chance near 2/t",`(1922, p. 326), while t is small beside n. At t = ${tt}: Fisher ${f(2/tt,4)}, observed ${f(alive[tt],4)}.`))}}
+ if(!neutral&&o.wAa===o.waa)C.push(li("A is recessive.","The heterozygote is no fitter than aa, so while A is rare selection hardly sees it. Selection takes hold only once AA individuals become common."));
+ else if(Number.isFinite(an)&&!neutral){const s=Math.abs(an);C.push(li(`an = ${f(an,2)}.`,`Only when the selective advantage times the number breeding is small can a gene be counted as neutral. ${s>2.5?"Here selection should decide the result.":s<.4?"Here the gene should behave almost as if neutral.":"Here chance and selection are close to balanced."}`))}
+ if(o.wAA===o.wAa&&o.wAa>o.waa)C.push(li("Genotypic selection",`(1922, pp. 334-335). With A fully dominant, selection moves z by about q times the advantage, so it slows as the recessive becomes rare. This is why rare recessives pile up in Fisher's figure 4.`));
+ const b=o.wAa;if((b>o.wAA&&b>o.waa)||(b<o.wAA&&b<o.waa)){const pq=(b-o.waa)/(b-o.wAA),pe=pq/(1+pq);C.push(b>o.wAA?li("Stable gene ratio",`(1922, p. 324; 1930 book, p. 100). The heterozygote is fittest, so p/q settles at (b − c)/(b − a), that is p = ${f(pe)}. No-drift path at the end: ${f(det[T])}; mean of replicates: ${f(mean[T])}.`):li("Unstable equilibrium",`(1922, p. 324). The heterozygote is least fit, so p = ${f(pe)} is a balance point that populations move away from.`))}
+ if(o.k>0&&o.waa>0&&o.wAa<o.waa){const vv=o.wAa/o.waa;C.push(li("Mutation against selection",`(1928, p. 119). With heterozygote viability v = ${f(vv,4)}, Fisher's balance p(1 − v) = k gives p ≈ ${f(o.k/(1-vv),5)}. No-drift path at the end: ${f(det[T],5)}. Mean of replicates: ${f(mean[T],5)}.`))}
+ if(o.k>0&&o.waa>0&&o.wAa===o.waa&&o.wAA<o.waa){const w=o.wAA/o.waa;C.push(li("Mutation against a recessive",`(1928, p. 123). When the heterozygote is as fit as the wild type, only the homozygote pays, and Fisher's balance is p²(1 − w) = k, so p ≈ ${f(Math.sqrt(o.k/(1-w)),5)}. No-drift path at the end: ${f(det[T],5)}. Mean of replicates: ${f(mean[T],5)}.`))}
+ if(a>0&&!mut&&o.wAA>o.wAa&&o.wAa>o.waa){const E=Math.exp(a)-1;C.push(li("Is this a likely advantage?",`Fisher thought that the selection behind ordinary evolutionary change was about 1% to 0.1% a generation (1936, p. 61). Yours is ${pc(E)}${E>.0101?", which is stronger than that":E<.00099?", which is weaker than that":""}.`))}
+ if(!neutral){let i=0;for(let t=0;t<=T;t++)if(det[t]>0&&det[t]<1){i=t;break}C.push(li("Fundamental theorem",`(1930 book, p. 35; restated 1941, pp. 56-57). At generation ${i} on the no-drift path, mean fitness rises by ${f(dW[i],6)} of itself, and the genetic variance in fitness is ${f(VA[i],6)}. They agree when selection is slow and mating is at random. Fisher's 1941 form of the variance is 2pqaα; the Excess and effect simulation shows why a and α must be kept apart.`))}
+ const mult=Math.abs(o.wAa*o.wAa-o.wAA*o.waa)<1e-9*Math.max(1,o.wAA*o.waa);
+ if(!neutral&&mult&&Number.isFinite(a)&&!mut){let t1=-1,t2=-1;for(let t=0;t<=T;t++)if(det[t]>1e-6&&det[t]<1-1e-6){if(t1<0)t1=t;t2=t}
+  if(t2>t1){const z=x=>Math.log(x/(1-x));C.push(li("Uniform genetic selection",`(1922, p. 331). These fitnesses multiply, so z = log(p/q) should rise by ${f(a,5)} each generation. No-drift path: ${f((z(det[t2])-z(det[t1]))/(t2-t1),5)}.`))}}
+ if(mut&&!(o.k>0&&(o.wAa<o.waa||(o.wAa===o.waa&&o.wAA<o.waa))))C.push(li("Mutation keeps A in play.",`With k = ${o.k} and reverse rate ${o.k2}, lost or fixed populations can regain variation. Variance of p between populations at the end: ${f(v)}.`));
+ return{st,C,msg:(o.cut?`Runs are limited to 10 million population-generations, so replicates were cut to ${R}. `:"")+(R>60?`Showing 60 of ${R} replicate lines; the mean uses all of them.`:"")+(D.pref?" Lines where A survived are drawn first, since most populations lost it.":"")}},
+csv(D){const {o,Q,S,mean,det,H,alive,dW,VA}=D,T=o.T,r=[["generation","mean_p","no_drift_p","mean_heterozygosity","share_A_present","mean_fitness_rise","genetic_variance_fitness",...Array.from({length:S},(_,i)=>"rep"+(i+1))]];
+ for(let t=0;t<=T;t++)r.push([t,mean[t].toFixed(6),det[t].toFixed(6),H[t].toFixed(6),alive[t].toFixed(5),dW[t].toExponential(4),VA[t].toExponential(4),...Array.from({length:S},(_,i)=>Q[i*(T+1)+t].toFixed(5))]);return r}});
+
+M.push({id:"many",tab:"Many factors",title:"The variability of a species: many factors at once",src:"1922, 1930",
+lede:["A species carries many varying loci (Fisher's “factors”), each at its own gene ratio. New mutations keep arriving as single genes; chance and selection keep removing them. Fisher asked what distribution of gene ratios results, and compared it to the theory of gases.","In 1922 he got the rate of decay wrong by a factor of two. Sewall Wright pointed this out, and the 1930 paper corrects it. Here you can see which figure the simulated species obeys."],
+groups:[["Species",[N("n",'Number breeding, <i>n</i>',5,2000,100,"Whole number from 5 to 2,000. Kept small so that a run is quick.",{int:1}),
+ {k:"mode",label:"What happens",opts:[["mut","New mutations arrive"],["decay","No mutation: decay"]],def:"mut"},
+ N("M","New mutations each generation",1,200,20,"Whole number from 1 to 200. Each starts as one gene at a fresh locus.",{int:1,off:o=>o.mode==="decay"}),
+ N("an",'Selective advantage, <i>an</i>',-5,5,0,"Between −5 and 5: advantage of the mutant times the number breeding. 0 is neutral.",{off:o=>o.mode==="decay"}),
+ N("F","Factors at the start",100,50000,20000,"Whole number from 100 to 50,000. Used only when there is no mutation.",{int:1,off:o=>o.mode!=="decay"})]],
+["Run",[N("T","Generations recorded",10,20000,2000,"Whole number from 10 to 20,000. With mutation, 6n generations are run first so that the species settles.",{int:1}),SEED]]],
+presets:[["Neutral mutations in balance with chance loss",{}],["Minute advantage, an = +1 (1930, curve C)",{an:1}],["Minute disadvantage, an = −1 (1930, curve A)",{an:-1}],["Steady decay: 1922 against 1930",{mode:"decay",n:50,T:200}]],
+run:runMany,
+charts:[["","Distribution of the log gene ratio across factors"],["Variability over time",""],["The rarest genes","Factors in which the rarer gene is present only 1, 2, 3 … times. Fisher solved this end of the distribution separately in 1930, to about eight decimal places."]],
+draw(D){const {o,T,V,dec,pts,curve,term,termTh}=D,xs={n:T+1,x:i=>i},Z=Math.log(2*o.n);let hi=0;for(const q of[...pts,...curve])hi=Math.max(hi,q[1]);
+ plot(0,{x:{lo:-Z,hi:Z,lab:"z = log(p/q), the log gene ratio",nice:1},y:linAxis(0,hi,dec?"share of factors per unit z":"factors per unit z, per mutation"),series:[{pts:curve,c:"--th",w:2.5,dash:[7,5],name:"Fisher (1930)"},{pts,c:"--ink",w:0,dot:4.5,name:"Simulated"}],near:1,fmt:v=>f(v),xf:v=>"z = "+v.toFixed(2)});key(0,[["o","Simulated species"],["t","Fisher's distribution (1930)"]]);
+ let m=0;for(const v of V)m=Math.max(m,v);const th=dec?t=>V[0]*Math.exp(-t/(2*o.n)):()=>o.M*varPer(o.an),s=[{...xs,y:t=>th(t),c:"--th",w:2.5,dash:[7,5],name:"Fisher 1930"}];if(dec)s.push({...xs,y:t=>V[0]*Math.exp(-t/(4*o.n)),c:"--th",w:2.5,dash:[2,5],cap:"round",name:"Fisher 1922"});s.push({...xs,y:t=>V[t],c:"--ink",w:2,name:"Simulated"});
+ plot(1,{x:{lo:0,hi:T,lab:"generation"},y:linAxis(0,m,"sum of pq over factors"),series:s,fmt:v=>f(v,1)});key(1,[["s","Simulated"],["t",dec?"1930: one part in 2n":"Expected (1930)"],dec&&["d","1922: one part in 4n (withdrawn)"]]);cap(1,dec?"The variance as chance removes genes and nothing replaces them.":"The variance held up by the supply of mutations: the sum of pq over all varying factors.");
+ let q=0;for(const a of[...term,...termTh])q=Math.max(q,a[1]);
+ plot(2,{x:{lo:.5,hi:term.length+.5,lab:"number of genes present",ticks:term.map(a=>[a[0],String(a[0])])},y:linAxis(0,q,dec?"factors, per one lost a generation":"factors, per mutation"),series:[{pts:termTh,c:"--th",w:0,ring:7,name:"Fisher (1930)"},{pts:term,c:"--ink",w:0,dot:3.5,name:"Simulated"}],near:1,fmt:v=>f(v),xf:v=>v+(v===1?" gene":" genes")});key(2,[["o","Simulated"],["g","Fisher (1930)"]])},
+report(D){const {o,T,V,dec}=D,N=2*o.n,C=[];
+ if(dec){const r=-T/Math.log(V[T]/V[0]);C.push(li("Time of relaxation.",`Fisher's 1922 paper gave 4n = ${4*o.n} generations. Wright found 2n = ${2*o.n}, and Fisher accepted it in 1930. Measured here: ${V[T]>0?f(r,0):"–"} generations.`));C.push(li("Halving the variance",`should take 1.4n = ${f(1.386*o.n,0)} generations, not 2.8n as in 1922. Fisher's conclusion stood either way: for a species of millions, chance loss is far too slow to matter to the balance of variability.`));C.push(li("Dominance ratio.",`Fisher (1922) worked out that a species in this steady decay, with full dominance, has a dominance ratio of 0.25. Measured here: ${f(D.dr)}. The figure he observed in human correlations in 1918 was about 0.32.`));C.push(li("Shape.","In steady decay every gene ratio p is equally common, which on the z scale gives the symmetrical hump shown."));
+  return{st:[[big(D.num[0]),"factors at the start"],[big(D.num[T]),"factors still varying at generation "+T],[f(V[T]/V[0]),"share of the variance left"],[f(Math.exp(-T/(2*o.n))),"expected share (1930)"],[f(Math.exp(-T/(4*o.n))),"expected share (1922)"]],C,msg:D.cut?`The run was shortened to ${T} generations to keep it quick.`:""}}
+ const kept=2*(EULER+Math.log(N))+.200645,s=success(o.an/o.n,o.n);
+ if(o.an===0)C.push(li("Variability kept up by mutation",`(1930, p. 214). One mutation a generation maintains 2(γ + log 2n) + 0.2006 = ${f(kept,2)} varying factors. Simulated: ${f(D.mn/o.M,2)} per mutation.`));
+ C.push(li("Success of a mutation.",`Expected share reaching fixation, 2a/(1 − e<sup>−4an</sup>) = ${f(s,5)}. Simulated: ${f(D.fix/D.made,5)} (${D.fix.toLocaleString("en-GB")} of ${D.made.toLocaleString("en-GB")}).`));
+ C.push(li("Contribution to the variance",`(1930, p. 217). Fisher's figure 3 gives ${f(varPer(o.an))} for each mutation a generation at an = ${o.an}, compared with 1 when neutral. Simulated: ${f(D.mv/o.M)}.`));
+ C.push(li("How fine the balance is.",`Between an = −1 and an = +1 the chance of success rises more than fifty-fold (e⁴). Fisher concluded that the neutral zone is so narrow that genes must cross it often as conditions change.`));
+ return{st:[[f(D.mn,1),"varying factors, on average"],[f(D.mv,2),"variance: average sum of pq"],[D.fix.toLocaleString("en-GB"),"mutations that spread to all"],[D.ext.toLocaleString("en-GB"),"mutations lost"],[f(s,5),"Fisher's chance of success"]],C,msg:D.cut?`The run was shortened to ${T} generations to keep it quick.`:"The distribution is averaged over every generation recorded."}},
+csv(D){return[["z","simulated_ordinate"],...D.pts.map(p=>p.map(v=>v.toFixed(5))),[],["generation","sum_pq","varying_factors"],...Array.from(D.V,(v,t)=>[t,v.toFixed(4),D.num[t]]),[],["genes_present","simulated","fisher_1930"],...D.term.map((p,i)=>[p[0],p[1].toFixed(5),D.termTh[i][1].toFixed(5)])]}});
+
+M.push({id:"dominance",tab:"Dominance",title:"The evolution of dominance",src:"1928 to 1938",
+lede:["Most harmful mutations are recessive. Fisher argued that they became so. The same mutation recurs for ages; its carriers are nearly all heterozygotes; and any modifying gene that makes those heterozygotes healthier is favoured, very slightly, until the wild type is fully dominant.","The chart shows how long that takes from several starting points. Fisher's critics, Wright and Haldane among them, thought the selection too weak. You can test how weak it is."],
+groups:[["Heterozygotes exposed to selection",[{k:"kase",label:"Case",opts:[["mut","Rare recurrent mutation (1928)"],["poly","Polymorphic species (1930)"],["fowl","Domestic poultry (1928, 1935)"]],def:"mut",note:"Poultry: hens kept by people but mated by wild cocks, so the whole flock under selection is heterozygous."},
+ N("k",'Mutation rate, <i>k</i>',1e-9,.001,1e-6,"Between 0.000000001 and 0.001. Fisher used 1 in 1,000,000.",{off:o=>o.kase!=="mut"}),
+ N("share","Heterozygotes in the population",.001,1,.2,"Between 0.001 and 1. Used for the polymorphic case.",{off:o=>o.kase!=="poly"}),
+ N("v0",'Heterozygote viability at first, <i>v</i>',.02,.998,.9,"Between 0.02 and 0.998, compared with 1 for the wild type.")]],
+["Modifying genes",[N("r","Rate if all were heterozygotes",.0001,.5,.01,"Between 0.0001 and 0.5. Share of the remaining handicap removed each generation if the whole population were heterozygous. Fisher gave no figure for nature, so this is your assumption. His mice of 1944 closed about 7% of the gap in a generation, under hard selection."),
+ N("e","Effect of one modifier",.0001,.2,.01,"Between 0.0001 and 0.2. How much one modifying pair raises the heterozygote's viability."),
+ N("n",'Number breeding, <i>n</i>',100,1e12,1e9,"From 100 to 1,000,000,000,000. Used to judge whether chance would swamp the selection.",{int:1})]]],
+presets:[["Rare harmful mutation, 1 in a million",{}],["Nearly normal heterozygote, v = 0.99",{v0:.99}],["Severe heterozygote, v = 0.1",{v0:.1}],["Polymorphic species, 20% heterozygotes",{kase:"poly",v0:.93}],["Domestic poultry, and the test of 1935",{kase:"fowl",v0:.9}]],
+run:runDom,
+charts:[["","Heterozygote viability over generations"],["Share of future ancestry passing through heterozygotes","Fisher's fraction 2kv/(1 − v)(2 − v) for a rare mutation, against a two-locus simulation in which a modifying gene competes with its alternative. Note the log scale."]],
+draw(D){const {o,paths}=D,main=paths[0];let hi=0;for(const p of paths)hi=Math.max(hi,p.t);const lo=Math.max(1,Math.min(...paths.map(p=>p.ts[1]||1)));
+ plot(0,{x:{...logAxis(lo,hi,"generations (log scale)"),log:1},y:{lo:0,hi:1,ticks:[0,.25,.5,.75,1].map(v=>[v,String(v)]),lab:"heterozygote viability"},series:paths.slice().reverse().map(p=>({pts:p.ts.map((t,i)=>[Math.max(t,lo),p.vs[i]]),c:p===main?"--ink":"--mid",w:p===main?3:2,name:"From v = "+p.v0})),labels:paths.map(p=>({x:lo,y:p.v0,t:"v = "+p.v0,dy:p.v0>.95?12:-9})),near:1,fmt:v=>"v = "+f(v),xf:v=>big(v)+" generations"});key(0,[["s","Your starting viability"],["m","Other starting viabilities, for comparison"]]);
+ if(D.back){$("h1").textContent="Crossing back to the wild";cap(1,"Share of domestic ancestry, apart from the gene being tested, after each cross to wild jungle fowl. Fisher (1935) planned five crosses.");
+  plot(1,{x:{lo:1,hi:6,lab:"crosses to wild stock",ticks:[1,2,3,4,5,6].map(v=>[v,String(v)])},y:{lo:0,hi:.5,ticks:[0,.125,.25,.375,.5].map(v=>[v,String(v)]),lab:"share domestic"},series:[{pts:D.back[1],c:"--th",w:2.5,dot:4,name:"Most marked of four birds kept"},{pts:D.back[0],c:"--ink",w:0,dot:4.5,name:"Any bird with the gene kept"},{pts:[1,2,3,4,5,6].map(g=>[g,.5**g]),c:"--th",w:2.5,dash:[7,5],name:"Fisher: halved each time"}],near:1,fmt:v=>f(v),xf:v=>v+(v===1?" cross":" crosses")});
+  key(1,[["o","Any bird with the gene kept"],["b","Most marked of four kept"],["t","Fisher: halved each time"]]);return}
+ $("h1").textContent=this.charts[1][0];cap(1,this.charts[1][1]);
+ if(o.kase!=="mut"){plot(1,{empty:"Applies to the rare recurrent mutation only."});key(1,[]);return}
+ plot(1,{x:{lo:0,hi:1,lab:"heterozygote viability, v",ticks:[0,.25,.5,.75,1].map(v=>[v,String(v)])},y:logAxis(Math.min(...D.line.map(p=>p[1])),D.line.at(-1)[1],"share of ancestry"),series:[{pts:D.line,c:"--th",w:2.5,dash:[7,5],name:"Fisher (1928)"},{pts:o.k===1e-6?[[.5,1/750000],[.9,1/60000],[.99,1/5000]]:[],c:"--th",w:0,ring:8},{pts:D.pts,c:"--ink",w:0,dot:4.5,name:"Two-locus simulation"}],near:1,fmt:v=>v.toExponential(2),xf:v=>"v = "+v.toFixed(2)});key(1,[["o","Two-locus simulation"],["t","Fisher's fraction (1928)"],o.k===1e-6&&["g","Figures he printed in 1932"]])},
+report(D){const {o,paths,F}=D,m=paths[0],C=[],an=F*o.e/2*o.n,by=v=>paths.find(p=>p.v0===v);
+ const st=[[big(m.t),(Math.round(m.t)===1?"generation":"generations")+" for the wild type to become dominant"],[oneIn(F),o.kase==="mut"?"of future ancestry is heterozygous":"of the population is heterozygous"],[f(F*o.e/2),"advantage of one modifying gene"],[Math.abs(an)>=1000?big(an):f(an,2),"an for that modifier"]];
+ if(o.kase==="mut"){const p=o.k/(1-o.v0);C.push(li("Heterozygotes are what selection sees.",`With p(1 − v) = k, the mutant gene sits at p = ${f(p,6)}, so heterozygotes outnumber mutant homozygotes by ${big(2/p)} to 1.`));
+  C.push(li("Fisher's fraction",`2kv/(1 − v)(2 − v) = ${F.toExponential(2).replace("-","−")}. The two-locus simulation gives ${D.two.toExponential(2).replace("-","−")}. At v = 0.99 and k = 1 in a million, Fisher (1928, p. 121) quotes about one five-thousandth.`));
+  if(o.k===1e-6)C.push(li("His figures of 1932",`(p. 167). For the same mutation rate he told the genetics congress about 1 in 5,000 at a viability of 99%, 1 in 60,000 at 90% and 1 in 750,000 at 50%. The fraction gives ${[.99,.9,.5].map(v=>"1 in "+Math.round(1/ancestry(1e-6,v)).toLocaleString("en-GB")).join(", ")}.`));
+  if(o.k>1e-5)C.push(li("An unusual rate.","Fisher thought that mutation rates above 1 in 100,000 were “quite exceptional” (1934, <i>Philosophy of Science</i>, p. 113)."));
+  C.push(li("Slow at first, quick at the end.",`From v = 0.1 the change takes ${big(by(.1).t)} generations; from 0.5, ${big(by(.5).t)}; from 0.9, ${big(by(.9).t)}; from 0.99, ${big(by(.99).t)}. So mild mutations should be recessive by now, while severe ones remain partly dominant, as in <i>Drosophila</i>.`))}
+ if(o.kase==="poly")C.push(li("Polymorphic species.",`Heterozygotes are ${pc(o.share)} of the population instead of a few in a hundred thousand, so dominance can evolve in ${big(m.t)} generations. Fisher (1930) used this against critics who thought the selection too small.`));
+ if(o.kase!=="fowl")C.push(li("His answer to Wright",`(1929; 1934, <i>American Naturalist</i>). Wright held that other effects of a modifying gene, larger than this one, would decide its fate. Fisher replied that such effects are as often good as bad, so across many genes they cancel, and the small steady push is what remains (1934, pp. 372-373). To follow the two men's argument in full, see <a href="https://profjoecain.net/aa-fisher-versus-wright-3-mathematical-population-genetics/#dominance" style="color:inherit">Fisher versus Wright 3.0</a>.`));
+ if(o.kase==="fowl")C.push(li("Domestic poultry.",`If every bird under selection is a heterozygote, change takes only ${big(m.t)} generations. Here people chose the birds in which the novelty showed most, so it was the mutant that became dominant. The arithmetic is the same.`),
+  li("Fisher's test.",`Take a “dominant” gene from a domestic breed, cross it into wild jungle fowl again and again, and see whether it is still dominant. Five crosses should leave 1 part in 32, or ${pc(1/32)}, of domestic ancestry. Simulated: ${pc(D.back[0][4][1])}. Fisher warned that keeping the most clearly marked birds would slow this down; if the best of four is kept each time, ${pc(D.back[1][4][1])} is left. That rule of four is ours.`),
+  li("The result.","Fisher tested seven genes: crest, extra toes, barred plumage, feathered feet, black internal pigment, pile and rose comb. In wild stock six of the seven were clearly not fully dominant, and rose comb was left undecided (1938, p. 46). He took this to mean that breeders had built up the dominance since domestication. The work was small: broods failed, and only four crosses were made for some of the genes."));
+ C.push(li(`Is the selection strong enough to beat chance? an = ${Math.abs(an)>=1000?big(an):f(an,2)}.`,`${an>2.5?"In a population this large, yes, by Fisher's own test.":an<.4?"In a population this size, no. The modifier would drift as if neutral. This is the kind of doubt raised by Fisher's critics, Wright among them.":"It is close to the borderline."} The answer depends on the number breeding, which nobody knew.`));
+ return{st,C,msg:"“Dominant” here means that the heterozygote has reached 99.9% of the wild type's viability."}},
+csv(D){return[["starting_v","generation","viability"],...D.paths.flatMap(p=>p.ts.map((t,i)=>[p.v0,t.toFixed(1),p.vs[i].toFixed(5)])),[],["v","two_locus_simulation"],...D.pts]}});
+
+M.push({id:"breeding",tab:"Breeding test",title:"Can selection change dominance? The short-tailed mice",src:"and Holt 1944",
+lede:["Fisher's theory needs dominance to be something selection can change. From 1940 he and Sarah Holt tested that. They took mice with one copy of a short-tail gene, and bred one line from the longest tails and one from the shortest.","Every mouse here carries that one copy. Only the modifying genes change. The nearer the long line comes to a normal tail, the nearer the short-tail gene is to being recessive."],
+groups:[["The mice",[N("h","Heritable share of the variation",0,1,.3068,"Between 0 and 1. Fisher and Holt measured 0.3068."),
+ N("L","Number of modifying genes",1,200,40,"Whole number from 1 to 200, all of equal effect. Nobody knew the number, so this is our assumption.",{int:1}),
+ N("c","Natural selection against short tails",0,5,0,"Between 0 and 5. 0 means none. About 0.14 fits the deaths in the nest that they counted (Table 3).")]],
+["The breeder",[N("M","Mice measured each generation",4,200,18,"Whole number from 4 to 200, in each line.",{int:1}),N("pairs","Pairs chosen",1,50,4,"Whole number from 1 to 50, but never more than half of the mice. Four of 18 gives selection about as strong as theirs.",{int:1}),
+ N("out","Fresh blood each generation",0,.5,0,"Between 0 and 0.5. Share of genes brought in from unselected mice.")]],
+["Run",[N("T","Generations",1,60,6,"Whole number from 1 to 60. They bred for a little over two years.",{int:1}),N("R","Repeats of the experiment",1,200,60,"Whole number from 1 to 200. Up to 20 are drawn.",{int:1}),SEED]]],
+fix(o){o.pairs=Math.min(o.pairs,Math.floor(o.M/2));o.cut=false;const w=o.M*o.L*o.T*o.R;if(w>8e6){o.R=Math.max(1,Math.floor(8e6/(o.M*o.L*o.T)));o.cut=true}},
+presets:[["Fisher and Holt's experiment",{}],["Thirty generations: the variation runs out",{T:30}],["The same, with fresh blood",{T:30,out:.15}],["Short tails die in the nest, as counted",{c:.14}],["Severe natural selection against short tails",{c:3,T:15}],["No heritable variation: nothing to select",{h:0}],["One pair a generation",{pairs:1,T:15}]],
+run:runMice,
+charts:[["","Tail length of mice with one copy of the short-tail gene"],["Response to selection, long line","How far the young exceeded the previous average, against how far their parents did. Circles: Fisher and Holt's 14 matings (Table 6)."],["Heritable variation left","Fisher (1928) warned that hard selection in a small stock would soon use up the modifying genes, as could not happen in nature."]],
+draw(D){const{o,up,dn,mu,md,vu,vd,bu}=D,X={lo:0,hi:o.T,lab:"generation of selection"},pt=q=>q.map((v,t)=>[t,v]);
+ plot(0,{x:X,y:{lo:0,hi:80,ticks:[0,20,40,60,80].map(v=>[v,String(v)]),lab:"tail length, mm"},series:[...up.slice(0,20).map(l=>({pts:pt(l.mean),c:"--rep",w:1.3})),...dn.slice(0,20).map(l=>({pts:pt(l.mean),c:"--rep",w:1.3})),{pts:[[0,TAIL.normal],[o.T,TAIL.normal]],c:"--th",w:2.5,dash:[7,5],name:"Normal mice"},{pts:pt(md),c:"--th",w:3,name:"Bred for short tails"},{pts:pt(mu),c:"--ink",w:3,name:"Bred for long tails"}],near:1,fmt:v=>f(v,1)+" mm",xf:v=>"generation "+v});
+ key(0,[["r","Each repeat"],["s","Bred for long tails, mean"],["b","Bred for short tails, mean"],["t","Normal mice, 64.8 mm"]]);
+ const ln=b=>[[0,0],[12,12*b]];
+ plot(1,{x:{lo:0,hi:12,lab:"parents' excess, mm",ticks:[0,3,6,9,12].map(v=>[v,String(v)])},y:{lo:-6,hi:9,ticks:[-6,-3,0,3,6,9].map(v=>[v,tk(v)]),lab:"young's excess, mm"},series:[{pts:ln(.3068),c:"--th",w:2.5,dash:[7,5],name:"Fisher and Holt's line"},{pts:Number.isFinite(bu)?ln(bu):[],c:"--ink",w:2.5,name:"Simulated"},{pts:MICE_LONG.slice().sort((a,b)=>a[0]-b[0]),c:"--th",w:0,ring:4.5}],near:1,fmt:v=>f(v,2)+" mm",xf:v=>"parents "+f(v,1)+" mm above"});key(1,[["s","Simulated"],["t","Fisher and Holt's line, 0.3068"],["g","Their matings"]]);
+ plot(2,o.h>0?{x:X,y:linAxis(0,Math.max(...vu,...vd),"variance, mm²"),series:[{pts:pt(vd),c:"--th",w:2.5,name:"Short line"},{pts:pt(vu),c:"--ink",w:2.5,name:"Long line"}],near:1,fmt:v=>f(v,1),xf:v=>"generation "+v}:{empty:"No heritable variation."});key(2,o.h>0?[["s","Long line"],["b","Short line"]]:[])},
+report(D){const{o,mu,md,vu,bu,b1,bd,su,apart}=D,T=o.T,C=[],g=(mu[T]-mu[0])/T;
+ const st=[[f(mu[T],1)+" mm","long line at the end"],[f(md[T],1)+" mm","short line at the end"],[f(bu),"response in the long line, per mm of selection"],[pc(apart,0),"repeats in which the two lines no longer overlap"]];
+ C.push(li("Selection works.",`Fisher and Holt's young gained 0.3068 mm for each millimetre by which their parents were chosen, 2.32 mm a generation. ${o.h>0?`The first simulated generation gained ${f(b1)} for each millimetre. Over the whole run the long line gained ${f(bu)}, or ${f(g,2)} mm a generation${bu<b1-.02?", because selection uses up the variation it works on":""}. Parents were chosen ${f(su,1)} mm above average; theirs were 7.6 mm above.`:"Here nothing is inherited, so choosing parents changes nothing."}`));
+ C.push(li("The two lines part.",`Once their lines were established, no short-line tail was as long as 32 mm and no long-line tail was as short as 34 mm (p. 109). Their last six long-line matings averaged about 50 mm, against 64.8 mm for normal mice. In this run the lines had stopped overlapping in ${pc(apart,0)} of repeats after ${T} generation${T>1?"s":""}.`));
+ C.push(li("The short line is a puzzle.",`Theirs fell quickly to about 12 mm and then stuck: the response over 13 matings was −0.063. They blamed natural selection, because the shortest-tailed mice were also the sickliest. Here the short line's response was ${f(bd)}. ${o.c===0?"Try the two presets with natural selection.":o.c<.5?"Deaths as light as those they counted in the nest hardly slow the line in this model. Their explanation needs heavier losses, or losses at some other age.":"Losses this heavy do hold the line back, but they are far heavier than the deaths counted in the nest."}`));
+ if(o.h>0)C.push(li("Using up the variation.",`${pc(vu[T]/vu[0],0)} of the heritable variation is left in the long line. ${o.out>0?"Fresh blood keeps up the supply, at some cost in speed. Fisher and Holt did this in 1942, with mice bred partly from outside stock.":"Fisher and Holt brought in fresh stock after two years to prevent this."}`));
+ C.push(li("From the cage to the wild.",`Fisher put evolution of dominance in nature at about one ten-thousandth of the speed possible when every parent carries the gene (1944, p. 102). On that footing these ${T} generation${T>1?"s":""} would stand for about ${big(T*1e4)} in the wild. That is before allowing for a breeder's choice being far harsher than nature's.`));
+ return{st,C,msg:(o.cut?`Repeats were cut to ${o.R} to keep the run quick. `:"")+(o.R>20?`Showing 20 of ${o.R} repeats of each line; the means use all of them.`:"")}},
+csv(D){return[["generation","long_mean_mm","short_mean_mm","long_heritable_variance","short_heritable_variance",...D.up.map((_,i)=>"long"+(i+1)),...D.dn.map((_,i)=>"short"+(i+1))],...D.mu.map((v,t)=>[t,v.toFixed(3),D.md[t].toFixed(3),D.vu[t].toFixed(3),D.vd[t].toFixed(3),...D.up.map(l=>l.mean[t].toFixed(2)),...D.dn.map(l=>l.mean[t].toFixed(2))])]}});
+
+M.push({id:"polymorphism",tab:"Polymorphism",title:"Stable variety: the grouse locusts",src:"1930, 1931, 1936, 1939",
+lede:["Wild grouse locusts carry many dominant colour patterns alongside one common “universal recessive”. Fisher held that such variety lasts only if the heterozygote does best. In 1939 he measured the forces at work from six samples collected in Texas and Mexico.","Each line is the frequency of one gene. The dominants are treated as alternatives at one locus, because Fisher found that they hardly ever occur together on one chromosome."],
+groups:[["Selection",[N("K","Number of dominant patterns",1,17,13,"Whole number from 1 to 17. Fisher's Canvassback Lake sample had 13.",{int:1}),
+ N("s","Advantage of a single dominant",0,1,.14,"Between 0 and 1. How much better an insect with one dominant gene does than the recessive."),
+ N("h","Loss in pure dominants",0,1,.5,"Between 0 and 1. How much worse an insect with two copies of the same dominant does than the recessive."),
+ N("d","Loss in double dominants",0,1,.4,"Between 0 and 1. The same, for an insect with two different dominants.",{off:o=>o.K===1})]],
+["Population and run",[N("n",'Number breeding, <i>n</i>',10,1e6,20000,"Whole number from 10 to 1,000,000.",{int:1}),N("x0","Starting frequency of each dominant",0,.05,.01,"Between 0 and 0.05."),N("T","Generations",1,5000,300,"Whole number from 1 to 5,000.",{int:1}),SEED]]],
+derived:o=>`Expected stable frequency of the recessive gene: ${f(polyEq(o))}.`,
+presets:[["Canvassback Lake, 1939: advantage 14%",{}],["Irish Creek, 1939: advantage 10%",{s:.104}],["Tynan, 1939: advantage 7%",{K:16,s:.069}],["One dominant, pure form 7% less viable (1930)",{K:1,s:.05,h:.07,d:0,T:600}],["Unstable: pure forms suffer less than doubles",{h:.07,T:1500}],["Small colony: chance removes patterns",{n:150,T:300}]],
+run:runPoly,
+charts:[["","Gene frequencies over generations"],["Why the ratio is stable","Fitness of the recessive gene and of an average dominant gene, for each frequency of the recessive. Where the lines cross, neither gains. To the left the recessive does better, to the right the dominants do."]],
+draw(D){const {o,X}=D,T=o.T,xs={n:T+1,x:i=>i},s=[];for(let i=1;i<=o.K;i++)s.push({...xs,y:t=>X[i][t],c:"--mid",w:1.6});
+ if(Number.isFinite(D.eq))s.push({...xs,y:()=>D.eq,c:"--th",w:2.5,dash:[7,5],name:"Recessive, expected"});s.push({...xs,y:t=>X[0][t],c:"--ink",w:3,name:"Recessive gene"});s.push({...xs,y:t=>1-X[0][t],c:"--ink",w:0,name:"All dominants together"});
+ plot(0,{x:{lo:0,hi:T,lab:"generation"},y:{lo:0,hi:1,ticks:[0,.25,.5,.75,1].map(v=>[v,String(v)]),lab:"gene frequency"},series:s,fmt:v=>f(v)});key(0,[["s","Universal recessive"],["m","Each dominant pattern"],["t","Expected stable level of the recessive"]]);
+ const L=polyL(o,o.h<o.d?1:o.K),A=p=>1+o.s*(1-p),B=p=>1+o.s*p-(1-p)*L,pts=g=>Array.from({length:51},(_,i)=>[i/50,g(i/50)]);
+ plot(1,{x:{lo:0,hi:1,lab:"frequency of the recessive gene",ticks:[0,.25,.5,.75,1].map(v=>[v,String(v)])},y:linAxis(Math.min(B(0),1),Math.max(1+o.s,B(1),1.001),"mean fitness of the gene"),series:[{pts:pts(A),c:"--ink",w:2.5,name:"Recessive gene"},{pts:pts(B),c:"--th",w:2.5,name:"Dominant gene"},{pts:Number.isFinite(D.eq)&&o.s>0?[[D.eq,A(D.eq)]]:[],c:"--ink",w:0,dot:5}],near:1,fmt:v=>f(v),xf:v=>"frequency "+v.toFixed(2)});key(1,[["s","Recessive gene"],["b","Dominant gene (average)"]])},
+report(D){const {o,rows,left,x}=D,C=[];let E=0,O=0;for(const r of rows){E+=r.E;O+=r.O}
+ const st=[[f(x[0]),"recessive gene, frequency at the end"],[f(D.eq),"expected stable frequency"],[`${left} of ${o.K}`,"dominant patterns still present"]];if(left>1)st.push([E>.05?pc(1-O/E,0):"–","double dominants missing from samples"],["40%","missing in Fisher's six samples"]);
+ const late=li("How strong can selection be?","In 1936 Fisher used the locusts to show that selection can be measured in nature. In <i>Acrydium arenosum</i> one form survived only about 40% as well as its rivals. He expected forces that strong only where they are balanced against each other, as here. For ordinary evolutionary change he guessed 1% to 0.1% a generation (1936, p. 61).");
+ if(o.K===1)C.push(li("One dominant",`(1930, p. 398). With fitnesses ${1} : ${f(1+o.s,2)} : ${f(1-o.h,2)}, the ratio of recessive to dominant genes settles at (b − c)/(b − a) = ${o.s>0?f((o.s+o.h)/o.s,2):"–"}, a recessive frequency of ${f(D.eq)}. Simulated: ${f(x[0])}.`),li("The missing 7%.","Fisher predicted that pure dominants must be handicapped, then went back to Nabours's published breeding records and found them: 4,309 pure against 4,617 mixed, a viability of about 93%."));
+ else{C.push(li("Balance.",`The recessive gene settles where the gain of single dominants offsets the loss of pure and double ones. Expected ${f(D.eq)}${o.h<o.d?" once a single dominant is left":""}, simulated ${f(x[0])}. For comparison, Fisher's Canvassback Lake sample (495 recessives in 782) implies √(495/782) = ${f(Math.sqrt(495/782))}.`));
+  C.push(li("Stability among the dominants.",o.h<o.d?`Pure dominants lose less (${pc(o.h,0)}) than doubles (${pc(o.d,0)}), so whichever dominant is commonest gains, and the others are driven out. Patterns left: ${left}. Fisher (1939, p. 121) found it “difficult to see how stability can be maintained unless the homozygotes are at a selective disadvantage, at least as great as are the heterozygotes for two dominants”.`:o.h===o.d?"Pure and double dominants lose equally, so the dominants are neutral towards one another and only chance decides between them.":`Pure dominants lose more (${pc(o.h,0)}) than doubles (${pc(o.d,0)}), so a rare pattern always gains on a common one. This is the condition Fisher (1939, p. 121) thought necessary.`));
+  if(left>1)C.push(li("Mutual avoidance.",`Fisher estimated the double dominants to be expected from the square roots of the counts, and found only 52 where 86 were due. The same count on simulated insects gives the table below. It finds more missing than the loss you set, because singles, the yardstick, are themselves favoured.`)+`<div class="tw"><table><thead><tr><th>Sample</th><th>Insects</th><th>Simulated: expected</th><th>present</th><th>Fisher 1939: expected</th><th>present</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.name}</td><td>${r.n}</td><td>${r.E.toFixed(1)}</td><td>${r.O.toFixed(1)}</td><td>${r.fe.toFixed(1)}</td><td>${r.fo}</td></tr>`).join("")}<tr><td>Total</td><td>3644</td><td>${E.toFixed(1)}</td><td>${O.toFixed(1)}</td><td>86.0</td><td>52</td></tr></tbody></table></div><small>Simulated figures are averages of 300 samples of each size, all drawn from one simulated population. Fisher's came from six different places, and his dominants were very unequal in frequency, which lowers the number of doubles to be expected.</small>`)}
+ C.push(late);return{st,C,msg:""}},
+csv(D){return[["generation","recessive",...Array.from({length:D.o.K},(_,i)=>"dominant"+(i+1))],...Array.from({length:D.o.T+1},(_,t)=>[t,...D.X.map(a=>a[t].toFixed(5))])]}});
+
+M.push({id:"wave",tab:"Wave of advance",title:"The wave of advance of an advantageous gene",src:"1937",
+lede:["A population lives along a shoreline. A favourable gene appears at one end and spreads as each generation settles a little way from its parents. Fisher showed that it advances as a wave of fixed shape and speed.","Each curve is the gene frequency along the shore at one moment, from the start (left) to the end of the run (right)."],
+groups:[["The gene and the shore",[N("m",'Selective advantage, <i>m</i>',.001,.3,.01,"Between 0.001 and 0.3 each generation, without dominance."),
+ N("sig",'Scatter of offspring, <i>σ</i>',.001,1e5,100,"Standard distance between parent and offspring, in yards or any unit you like."),
+ N("n","Number breeding at each point",0,1e5,0,"Whole number from 0 to 100,000. Points are half of σ apart. 0 means unlimited numbers, so no chance.",{int:1})]],
+["Starting edge",[{k:"start",label:"Edge of the occupied zone",opts:[["edge","Sharp"],["grad","Gentle slope"]],def:"edge"},N("c",'Slope, <i>c</i>',.2,1,.4,"Between 0.2 and 1, relative to the natural wave. Lower is gentler and, by Fisher's equation, faster.",{off:o=>o.start==="edge"})]],
+["Run",[N("T","Generations",20,20000,2000,"Whole number from 20 to 20,000. Long runs are shortened to keep them quick.",{int:1}),SEED]]],
+derived:o=>`Fisher's speed σ√(2m) = ${f(o.sig*Math.sqrt(2*o.m),2)} a generation; unit of length λ = ${f(o.sig/Math.sqrt(2*o.m),1)}.`,
+presets:[["Fisher's shoreline: 1% advantage, 100 yards",{}],["The same, with 50 breeding at each point",{n:50,T:1500}],["Gentle slope, unlimited numbers: too fast",{start:"grad",m:.05,sig:1,T:600}],["Gentle slope, limited numbers: slows down",{start:"grad",m:.05,sig:1,n:100,T:600}],["Strong selection, 10%",{m:.1,T:500}]],
+run:runWave,
+charts:[["","Gene frequency along the shore"],["Speed of the wave","How far the 50% point moves each generation."],["Shape of the wave","The last curve above, in Fisher's unit λ = √(k/m), against his Table IV."]],
+draw(D){const {o,snaps,D:dx,l,W,pos,sp,vmin,v,c,form}=D;let i1=W-1;const last=snaps.at(-1).p;while(i1>0&&last[i1]<.002)i1--;let i0=0;const first=snaps[0].p;while(i0<W-1&&first[i0]>.998)i0++;i0=Math.max(0,i0-Math.round(4*D.lam/dx));
+ const X0=(i0-l)*dx,X1=(Math.min(W-1,i1+4)-l)*dx,idx=[];for(let i=i0;i<=Math.min(W-1,i1+4);i++)idx.push(i);
+ plot(0,{x:{lo:X0,hi:X1,lab:"distance along the shore",nice:1},y:{lo:0,hi:1,ticks:[0,.25,.5,.75,1].map(q=>[q,String(q)]),lab:"gene frequency p"},series:snaps.map((s,j)=>({pts:idx.map(i=>[(i-l)*dx,s.p[i]]),c:j===snaps.length-1?"--ink":"--mid",w:j===snaps.length-1?3:1.8,name:"Generation "+s.t})),near:1,one:1,fmt:q=>"p = "+f(q),xf:q=>"distance "+f(q,o.sig<5?1:0)});key(0,[["m",`Every ${Math.round(D.T/8)} generations`],["s","Generation "+D.T]]);
+ let hi=0;for(const q of sp)hi=Math.max(hi,q[1]);const T=D.T,s=[{pts:[[0,vmin],[T,vmin]],c:"--th",w:2.5,dash:[7,5],name:"Least speed, σ√(2m)"}];if(c<1)s.push({pts:[[0,v],[T,v]],c:"--th",w:2.5,dash:[2,5],cap:"round",name:"Speed for this slope"});s.push({pts:sp,c:"--ink",w:2.5,name:"Simulated"});
+ plot(1,{x:{lo:0,hi:T,lab:"generation"},y:linAxis(0,Math.max(hi,v)*1.02,"distance per generation"),series:s,near:1,fmt:q=>f(q,3),xf:q=>"generation "+Math.round(q)});key(1,[["s","Simulated"],["t","Fisher's least speed"],c<1&&["d","Speed allowed by the gentle slope"]]);
+ plot(2,{x:{lo:-10,hi:9,lab:"distance from the centre, in units of λ",ticks:[-8,-4,0,4,8].map(q=>[q,String(q).replace("-","−")])},y:{lo:0,hi:1,ticks:[0,.25,.5,.75,1].map(q=>[q,String(q)]),lab:"gene frequency p"},series:[{pts:form.filter(q=>q[0]>=-10&&q[0]<=9),c:"--ink",w:2.5,name:"Simulated"},{pts:WAVE.map(q=>[q[1],q[0]]).filter(q=>q[0]>=-10).reverse(),c:"--th",w:0,ring:5,name:"Fisher's Table IV"}],near:1,fmt:q=>f(q),xf:q=>f(q,1)+" λ"});key(2,[["s","Simulated"],["g","Fisher's Table IV (1937)"]])},
+report(D){const {o,vmin,v,c,late,lam,het,T}=D,end=D.sp.at(-1)[1],C=[];
+ C.push(li("Speed of advance.",`Fisher's least speed is σ√(2m) = 2√(km) = ${f(vmin,3)} a generation. Over the second half of the run the wave moved ${f(late,3)}.${o.start==="edge"&&!o.n?" From a sharp edge the speed closes on Fisher's figure slowly, from below.":""}`));
+ if(o.start==="grad")C.push(li("The ambiguity of velocity",`(1937, pp. 359-361). The equation allows any speed above the least one, and a slope of c = ${o.c} asks for ${f(v,3)}. ${o.n?`With only ${o.n.toLocaleString("en-GB")} at each point, the thin leading edge is made of single genes and is broken up by chance. The speed at the end of the run was ${f(end,3)}. This was Fisher's argument for why only the least speed is seen in nature.`:"With unlimited numbers the wave keeps this higher speed for ever. Set a limited number breeding and it slows down."}`));
+ else if(o.n)C.push(li("Chance at the front.",`With ${o.n.toLocaleString("en-GB")} at each point, the foremost genes are few and often lost, so the wave runs behind Fisher's figure. His formula assumes that the number at the front can be taken as large.`));
+ C.push(li("Heterozygotes in the wave.",`Fisher's total is the population of a length 4λ = ${f(4*lam,1)}. Simulated: ${f(het,1)}.${c<1&&!o.n?" A faster, gentler wave holds more.":""}`));
+ if(o.m===.01&&o.sig===100)C.push(li("Fisher's worked example",`(1937, pp. 365-367). He gives a speed of about 14 yards a generation, “less than 10 miles in 1000 generations”. He prints λ as 717 yards, but √(5000/0.01) is 707; the 717 looks like a slip, and his 2,868 yards of heterozygotes follows from it.`));
+ return{st:[[f(late,2),"speed, second half of the run"],[f(vmin,2),"Fisher's least speed"],[f(lam,1),"λ, his unit of length"],[big(1000*vmin),"distance covered in 1,000 generations"],[f(het/lam,2),"heterozygotes, in units of λ (Fisher: 4)"]],C,msg:D.cut?`The run was shortened to ${T.toLocaleString("en-GB")} generations to keep it quick.`:""}},
+csv(D){const s=D.snaps;return[["distance",...s.map(q=>"gen"+q.t)],...Array.from({length:D.W},(_,i)=>[((i-D.l)*D.D).toFixed(3),...s.map(q=>q.p[i].toFixed(5))]),[],["generation","position_of_half"],...D.tt.map((t,i)=>[t,D.pos[i].toFixed(3)])]}});
+
+M.push({id:"selfing",tab:"Excess and effect",title:"Average excess and average effect: a gene for self-fertilisation",src:"1941",
+lede:["Gene G makes a plant fertilise its own seed, while still sending out its full share of pollen to everyone else. It does the species no good at all, yet it sweeps through. Fisher used this example against Sewall Wright's idea that selection climbs a surface of mean fitness.","It also shows why he kept two quantities apart: the average excess <i>a</i>, which drives the change, and the average effect <i>α</i>, which is what the gene itself does. They are equal only under random mating."],
+groups:[["Plants",[{k:"start",label:"Start with",opts:[["table","The first row of Fisher's table"],["freq","A chosen frequency"],["one","One new mutant gene"]],def:"table"},
+ N("g0","Starting frequency of G",0,1,.001,"Between 0 and 1.",{off:o=>o.start!=="freq"}),
+ N("n","Number of plants",0,1e6,0,"Whole number from 0 to 1,000,000. 0 means unlimited numbers, so no chance. One new mutant needs at least 10.",{int:1})]],
+["Run",[N("T","Generations",1,1000,16,"Whole number from 1 to 1,000.",{int:1}),SEED]]],
+fix(o){if(o.start==="one"&&o.n<10)o.n=10},
+presets:[["Fisher's table of 1941",{}],["From very rare to nearly fixed",{start:"freq",g0:1e-4,T:60}],["One new gene among 1,000 plants",{start:"one",n:1000,T:60}],["A small stand of 50 plants",{start:"freq",g0:.05,n:50,T:40}]],
+run:runSelf,
+charts:[["","Shares of the three kinds of plant"],["Average excess and average effect","The excess is always the greater. Dotted lines: Fisher's limits for the excess at the start (0.303) and end (0.381)."],["Mean fitness, and departure from random mating","Mean fitness (plants raised per plant) never moves. Q²/PR is 1 when mating is at random, less when heterozygotes are too few."]],
+draw(D){const {o,st,ae}=D,T=o.T,X={lo:0,hi:T,lab:"generation"},Y=l=>({lo:0,hi:1,ticks:[0,.25,.5,.75,1].map(v=>[v,String(v)]),lab:l}),xs={n:T+1,x:i=>i};
+ const S=[{...xs,y:t=>st[t][0],c:"--ink",w:3,name:"gg, cross-fertilised"},{...xs,y:t=>2*st[t][1],c:"--mid",w:3,name:"Gg, half selfed"},{...xs,y:t=>st[t][2],c:"--th",w:3,name:"GG, all selfed"}];
+ if(o.start==="table"&&!o.n)for(let j=0;j<3;j++)S.push({pts:SELF_TABLE.slice(0,T+1).map((r,i)=>[i,j===1?2*r[1]:r[j]]),c:["--ink","--mid","--th"][j],w:0,ring:5});
+ const at=g=>{let b=0;for(let t=0;t<=T;t++)if(g(t)>g(b))b=t;return b},m=at(t=>st[t][1]);
+ plot(0,{x:X,y:Y("share of plants"),series:S,fmt:v=>f(v,4),labels:[{x:T*.02,y:st[Math.round(T*.02)][0],t:"gg",dy:-10,dx:6},{x:Math.round(T*.19),y:2*st[Math.round(T*.19)][1],t:"Gg",dy:-12,dx:-6},{x:T,y:st[T][2],t:"GG",dy:st[T][2]>.9?14:-12,al:"right"}]});key(0,[["s","gg"],["m","Gg"],["b","GG"],o.start==="table"&&!o.n&&["g","Fisher's table (1941, p. 61)"]]);
+ let hi=.42;if(o.n)for(const e of ae)if(Number.isFinite(e[0]))hi=Math.max(hi,Math.min(1,e[0]));const as=j=>({pts:ae.map((e,t)=>[t,e[j]]).filter(q=>Number.isFinite(q[1]))});
+ plot(1,{x:X,y:linAxis(0,hi,"per generation"),series:[{pts:[[0,Math.log(1+Math.SQRT2/4)],[T,Math.log(1+Math.SQRT2/4)]],c:"--th",w:2,dash:[2,5],cap:"round"},{pts:[[0,Math.log(2*(Math.sqrt(3)-1))],[T,Math.log(2*(Math.sqrt(3)-1))]],c:"--th",w:2,dash:[2,5],cap:"round"},{...as(0),c:"--ink",w:2.5,name:"Average excess, a"},{...as(1),c:"--th",w:2.5,name:"Average effect, α"}],near:1,fmt:v=>f(v,4),xf:v=>"generation "+v});key(1,[["s","Average excess, a"],["b","Average effect, α"],["d","Fisher's limits for a"]]);
+ plot(2,{x:X,y:linAxis(0,1.1,""),series:[{...xs,y:()=>1,c:"--ink",w:2.5,name:"Mean fitness"},{pts:st.map((s,t)=>[t,s[0]*s[2]>0?s[1]*s[1]/(s[0]*s[2]):NaN]).filter(q=>Number.isFinite(q[1])&&q[1]<1.1),c:"--th",w:2.5,name:"Q²/PR"}],near:1,fmt:v=>f(v),xf:v=>"generation "+v});key(2,[["s","Mean fitness"],["b","Q²/PR"]])},
+report(D){const {o,st,ae,T}=D,e0=ae.find(e=>Number.isFinite(e[0]))||[NaN,NaN],e1=ae.findLast(e=>Number.isFinite(e[0]))||[NaN,NaN],G=st[T][1]+st[T][2],C=[],mid=ae.filter((e,t)=>{const g=st[t][1]+st[t][2];return Number.isFinite(e[0])&&g>.1&&g<.9}),av=j=>mid.reduce((q,e)=>q+e[j],0)/mid.length;
+ C.push(li("Selection without improvement.",`G went from ${f(st[0][1]+st[0][2],4)} to ${f(G,4)} while mean fitness stayed at exactly 1. Fisher's point (p. 58) is that selection works for the good of the individual, measured by its descendants, and not for the good of the species.`));
+ if(!o.n)C.push(li("Selective intensity.",`${o.start==="freq"?"The run starts from random mating, so the first generation or two are out of line. ":""}The excess a went from ${f(e0[0],4)} to ${f(e1[0],4)}. Fisher's limits are log(1 + 1/2√2) = 0.3027 when G is rare and log 2(√3 − 1) = 0.3812 when g is rare.`));
+ if(o.n){if(mid.length)C.push(li("Effect against excess.",`While G was between 10% and 90%, the excess averaged ${f(av(0))} and the effect ${f(av(1))}, a ratio of ${f(av(1)/av(0))}. Fisher's limits for the ratio are 0.707 and 0.789. Under random mating it would be 1.`))}
+ else C.push(li("Effect against excess.",`The ratio α/a ran from ${f(e0[1]/e0[0])} to ${f(e1[1]/e1[0])}. Fisher's limits are 0.707 and 0.789. Under random mating it would be 1.`));
+ if(o.start==="table"&&!o.n)C.push(li("Check against the printed table.","The simulated shares match Fisher's sixteen generations to seven decimal places, apart from two printed figures: P at ν = −2.896 and R at ν = −1.896. In both of those rows the printed shares do not add up to 1, so they look like slips of the pen or the press."));
+ if(Number.isFinite(D.kept))C.push(li("A single gene can still be lost.",`In 400 separate trials with ${o.n.toLocaleString("en-GB")} plants, the new gene took hold in ${pc(D.kept,0)}. Fisher did not calculate this; it is what his chance survival does to a gene with so large an advantage.`));
+ C.push(li("Fisher's objection to Wright.","Wright's formula makes the selective intensity depend on how mean fitness changes with gene frequency. Here mean fitness does not change at all, so the formula would predict no selection. Fisher allowed that the formula holds under random mating, which this gene does away with."));
+ return{st:[[f(G,4),"frequency of G at the end"],[f(o.n?av(0):e1[0],4),o.n?"average excess a, mid-sweep":"average excess a, latest"],[f(o.n?av(1):e1[1],4),o.n?"average effect α, mid-sweep":"average effect α, latest"],["1","mean fitness, throughout"]],C,msg:""}},
+csv(D){return[["generation","gg","Gg","GG","average_excess","average_effect"],...D.st.map((s,t)=>[t,s[0].toFixed(8),(2*s[1]).toFixed(8),s[2].toFixed(8),D.ae[t]?D.ae[t][0].toFixed(6):"",D.ae[t]?D.ae[t][1].toFixed(6):""])]}});
+
+M.push({id:"moth",tab:"Chance or selection",title:"Chance or selection? The scarlet tiger moth",src:"and Ford 1947",
+lede:["From 1939 to 1946 Fisher and E. B. Ford caught scarlet tiger moths in one isolated marsh near Oxford, and counted the <i>medionigra</i> gene. Its frequency jumped about from year to year. Could chance survival alone, which Sewall Wright thought important in evolution, have done that?","Each pale line is one simulated colony, sampled each year with the same size of catch as theirs. The thick line is what they found."],
+groups:[["The colony",[{k:"num",label:"Moths breeding each year",opts:[["same","The same number every year"],["est","Fisher and Ford's estimates"]],def:"same",note:"Their estimates run from 1941 (Table 15). For 1939 and 1940, which they did not estimate, we use 1,000."},
+ N("n",'Number breeding, <i>n</i>',1000,200000,1000,"Whole number from 1,000 to 200,000. Fisher and Ford took 1,000 as the lowest believable figure, to give chance its best case. They caught 986 in 1946 alone.",{int:1,off:o=>o.num==="est"}),
+ N("p0","Gene frequency in 1939",.005,.5,.06,"Between 0.005 and 0.5. They found 0.092 in 1939, and about 0.06 over all eight years.")]],
+["Selection on the gene",[N("sd","How much it varies from year to year",0,1,0,"Between 0 and 1. 0 means no variation. At 0.2, the gene has an advantage or handicap of about 20% in a typical year."),
+ N("mean","Average advantage",-.5,.5,0,"Between −0.5 and 0.5. Negative is a handicap.")]],
+["Run",[N("R","Simulated colonies",100,5000,2000,"Whole number from 100 to 5,000. Up to 60 are drawn.",{int:1}),SEED]]],
+derived:o=>o.sd===0&&o.mean===0?"No selection: only chance survival is at work.":"",
+presets:[["Chance alone, 1,000 moths a year",{}],["Chance alone, their estimated numbers",{num:"est"}],["Chance alone, 10,000 moths a year",{n:10000}],["Selection varying from year to year",{num:"est",sd:.25}],["Steady selection against the gene",{num:"est",p0:.092,mean:-.12}]],
+run:runMoth,
+charts:[["","Frequency of the medionigra gene in each year's catch"],["Fisher and Ford's test","χ² measures how unevenly the frequency moves, beyond what chance survival and small catches should give."],["How much selection would it take?","Share of simulated colonies at least as uneven as the real one, as selection varies more from year to year around an average of nothing."]],
+draw(D){const{o,runs,chi,obs,pow}=D,yr=MOTH.map(m=>m[0]),at=p=>p.map((v,i)=>[yr[i],v]);let top=Math.max(...mothP);for(const r of runs)top=Math.max(top,...r);
+ plot(0,{x:{lo:1939,hi:1946,lab:"year",ticks:yr.map(y=>[y,String(y)])},y:linAxis(0,top,"gene frequency p"),series:[...runs.map(p=>({pts:at(p),c:"--rep",w:1.3})),{pts:at(mothP),c:"--ink",w:3,dot:4.5,name:"Fisher and Ford's catch"}],near:1,fmt:v=>f(v),xf:v=>String(Math.round(v))});
+ key(0,[["r","Simulated colonies"],["s","Fisher and Ford's catch (Table 1)"]]);
+ const s=chi.slice().sort((a,b)=>a-b),hi=Math.min(120,Math.max(30,Math.ceil((obs+10)/5)*5,Math.ceil(s[Math.floor(.98*s.length)]/10)*10)),nb=30,w=hi/nb,h=Array(nb).fill(0);for(const c of chi)if(c<hi)h[Math.floor(c/w)]++;
+ const step=[],hov=[];h.forEach((c,i)=>{const v=c/chi.length/w;step.push([i*w,v],[(i+1)*w,v]);hov.push([(i+.5)*w,v])});const th=Array.from({length:121},(_,i)=>[hi*i/120,chi7d(hi*i/120)]),ym=Math.max(...hov.map(v=>v[1]),.125);
+ plot(1,{x:{lo:0,hi,lab:"χ²",nice:1},y:linAxis(0,ym,"share of colonies, per unit"),series:[{pts:step,c:"--ink",w:2},{pts:th,c:"--th",w:2.5,dash:[7,5],name:"Expected from chance"},{pts:hov,c:"--ink",w:0,name:"Simulated"},{pts:[[obs,0],[obs,ym*.8]],c:"--th",w:2.5}],labels:[{x:obs,y:ym*.8,t:"real: "+f(obs,1),dy:6,dx:6}],near:1,fmt:v=>f(v),xf:v=>"χ² of "+f(v,1)});
+ key(1,[["s","Simulated colonies"],["t","Expected from chance alone"],["b","Fisher and Ford's moths"]]);
+ plot(2,{x:{lo:0,hi:.6,lab:"variation in selection between years",ticks:[0,.2,.4,.6].map(v=>[v,String(v)])},y:{lo:0,hi:1,ticks:[0,.25,.5,.75,1].map(v=>[v,String(v)]),lab:"share as uneven"},series:[{pts:pow,c:"--ink",w:2.5,dot:4,name:"as uneven as the real colony"}],near:1,fmt:v=>pc(v),xf:v=>"variation "+f(v,2)});key(2,[["s","Simulated, 600 colonies a point"]])},
+report(D){const{o,obs,hit,hi,pow}=D,C=[],none=o.sd===0&&o.mean===0,base=o.num==="same"&&o.n===1000,z=p=>Math.log(p/(1-p)),half=pow.find(p=>p[1]>=.5);
+ const st=[[f(obs,2),"χ² of Fisher and Ford's moths"],[pc(hit,hit<.1?2:0),"simulated colonies at least as uneven"],[pc(chi7(obs),2),"expected from chance alone"],[pc(hi,1),"simulated colonies past the 1 per cent point, 18.475"]];
+ C.push(li(none?"Chance alone.":"Chance and selection together.",none?`${hit<.015?`${hit?"Only "+pc(hit,2):"None"} of these colonies moved about as much as the real one. This is Fisher and Ford's argument: chance survival is not enough, so selection must have been at work, varying from year to year in direction and strength.`:`${pc(hit,1)} of these colonies moved about as much as the real one.`}`:`${pc(hit,0)} of these colonies moved about as much as the real one. With chance alone it would be ${pc(chi7(obs),2)}.${o.sd===0?" Selection here is steady, not varying. The test shows that something more than chance was at work, but not which kind of selection.":""}`));
+ C.push(li("A slip in the printed sum",`(1947, pp. 170-171). Fisher and Ford printed χ² = 20.8064 for 1,000 moths a year. ${base?`Reworked from their data, it is ${f(obs,2)}.`:"Reworked from their data, it is 19.73."} In their Table 20 the first column adds up to 2562.5749, not the 2567.5749 printed, and their last division should give 20.97. The corrected figure is still past the 1 per cent point of 18.475, so their conclusion stands.`));
+ C.push(li("Why 1,000?",`Chance does most in small colonies. Fisher and Ford judged from marked and recaptured moths that the colony was only once as low as 1,000. With larger numbers chance explains even less: at 10,000 a year their χ² would be ${f(mothTest(Array(8).fill(20000))(mothP),1)}.`));
+ C.push(li("How much selection?",`${half?`In this simulation, half the colonies become as uneven as the real one when selection varies by about ${half[0]} a year.`:"Even the strongest variation shown leaves most colonies less uneven than the real one."} Fisher and Ford gave no figure. This is our addition, and it assumes that each copy of the gene multiplies survival by the same factor.`));
+ C.push(li("The rise before 1939",`(p. 150). Collections made up to 1928 gave a frequency of 1.2%, against 9.2% in 1939. Taken at face value as eleven generations of steady selection on Fisher's log scale, that is an advantage of about ${f((z(mothP[0])-z(4/336))/11,2)} a year. This too is our sum, not theirs.`));
+ return{st,C,msg:o.R>60?`Showing 60 of ${o.R} simulated colonies; the results use all of them.`:""}},
+csv(D){return[["year","fisher_ford",...D.runs.map((_,i)=>"colony"+(i+1))],...MOTH.map((m,i)=>[m[0],mothP[i].toFixed(5),...D.runs.map(r=>r[i].toFixed(5))]),[],["colony","chi_squared"],...D.chi.map((c,i)=>[i+1,c.toFixed(3)])]}});
+
+M.push({id:"preference",tab:"Sexual preference",title:"Sexual preference and the runaway process",src:"1915, 1930",
+lede:["Suppose a bright feather first marks out the healthier cock. Hens who prefer it leave healthier sons, so the taste spreads. Soon the taste alone is enough: sons with the feather win mates whatever it costs them. Fisher saw that feather and taste would then advance together, with ever-increasing speed, until something stops them.","Fisher gave this argument in words, not equations. The model below is our reading of it: every bird inherits a value for plumage and one for preference from both parents, plumage shows only in cocks, and preference acts only in hens."],
+groups:[["Natural selection on the plumage",[N("opt","Best plumage for survival",-10,10,2,"Between −10 and 10, in units of the starting spread between birds. Birds start at 0, so a positive number gives plumage its first advantage."),
+ N("om","Tolerance of extravagance",.5,50,8,"Between 0.5 and 50. Low means that cocks far from the best plumage soon die.")]],
+["Hens",[N("su","Cocks each hen would meet",1,30,10,"Whole number from 1 to 30. 1 means no choice. Cocks that have died are missing from the number.",{int:1}),N("y0","Preference at the start",-2,2,0,"Between −2 and 2. 0 is no preference; positive favours more plumage."),N("sy","Inherited spread in preference",0,2,.7,"Between 0 and 2. With 0, taste cannot evolve.")]],
+["Run",[N("n","Birds in each generation",40,2000,500,"Whole number from 40 to 2,000, half of each sex.",{int:1}),N("T","Generations",5,500,150,"Whole number from 5 to 500.",{int:1}),N("R","Replicate populations",1,20,4,"Whole number from 1 to 20. Birds × generations × replicates × cocks met is capped at 6 million.",{int:1}),SEED]]],
+fix(o){o.n=2*Math.round(o.n/2);o.cut=false;const c=o.n*o.su,mx=6e6;if(c*o.T*o.R>mx){o.R=Math.max(1,Math.floor(mx/(c*o.T)));if(c*o.T*o.R>mx)o.T=Math.max(5,Math.floor(mx/(c*o.R)));o.cut=true}},
+presets:[["Runaway from a small first advantage",{}],["Severe natural selection: checked early",{om:2}],["Taste cannot be inherited: no runaway",{sy:0}],["Little choice: two cocks to each hen",{su:2}],["No first advantage: either direction",{opt:0,sy:1,R:4}]],
+run:runPref,
+charts:[["","Mean plumage over generations"],["The hens' preference","Mean preference in each population. It is never selected directly; it rises only because choosy hens have favoured sons."],["Cocks surviving to breed","As plumage becomes extravagant, fewer cocks survive, and hens have fewer to choose from."]],
+draw(D){const {o,runs}=D,T=o.T,X={lo:0,hi:T,lab:"generation"},go=(i,k,lab,extra,ax)=>{let lo=0,hi=0;for(const r of runs)for(const v of r[k]){lo=Math.min(lo,v);hi=Math.max(hi,v)}for(const e of extra){lo=Math.min(lo,e);hi=Math.max(hi,e)}
+  plot(i,{x:X,y:ax||linAxis(lo,hi||1,lab),series:[...runs.map(r=>({pts:r[k].map((v,g)=>[g,v]),c:"--mid",w:1.6})),...extra.map(e=>({pts:[[0,e],[T,e]],c:"--th",w:2.5,dash:[7,5],name:"Best for survival"})),{pts:D[k].map((v,g)=>[g,v]),c:"--ink",w:3,name:"Mean"}],near:1,fmt:v=>f(v,2),xf:v=>"generation "+v})};
+ go(0,"mt","mean plumage",[o.opt]);key(0,[["m","Each population"],["s","Mean of populations"],["t","Best plumage for survival"]]);go(1,"my","mean preference",[]);key(1,[["m","Each population"],["s","Mean"]]);go(2,"al","share of cocks",[],{lo:0,hi:1,ticks:[0,.25,.5,.75,1].map(v=>[v,String(v)]),lab:"share of cocks"});key(2,[["m","Each population"],["s","Mean"]])},
+report(D){const {o,runs}=D,L=D.mt.length-1,C=[],end=D.mt[L],over=Math.abs(end-o.opt),pass=D.mt.findIndex(v=>o.opt>0&&v>o.opt);
+ const step=g=>D.mt[Math.min(L,g+10)]-D.mt[g];let fast=0;for(let g=0;g+10<=L;g++)if(Math.abs(step(g))>Math.abs(step(fast)))fast=g;
+ const up=runs.filter(r=>r.mt.at(-1)>o.opt+3).length,dn=runs.filter(r=>r.mt.at(-1)<o.opt-3).length;
+ C.push(li("Phase one: a useful sign",`(1915, p. 187). ${o.opt>0?`Plumage is favoured by natural selection up to ${o.opt}. ${pass>0?`The mean passed that point at generation ${pass}.`:"The mean had not passed that point by the end of the run."}`:"With the best plumage set at or below the starting value, there is no first advantage. Any preference starts by chance."}`));
+ C.push(li("Phase two: runaway",`(1930 book, p. 137). ${up||dn?`${up+dn} of ${runs.length} populations carried plumage more than 3 units past what is best for survival${dn&&up?`, ${up} upwards and ${dn} downwards`:dn?", in the downward direction":""}. Averaged over populations, change was quickest around generations ${fast} to ${fast+10}.`:"No population went far past the point best for survival. Either choice, inheritance of taste or time was too small, or natural selection too severe."}`));
+ C.push(li("Phase three: the checks.",`Fisher named two: counter-selection on ornamented males, and a shortage of surviving males that would “cut at the root of the process”. Here ${pc(D.al[L],0)} of cocks survived to breed at the end, against ${pc(D.al[0],0)} at the start.`));
+ if(o.sy===0)C.push(li("No inherited taste.","Preference cannot advance, so plumage only answers to natural selection. Fisher's process needs both characters to be inherited."));
+ return{st:[[f(end,2),"mean plumage at the end"],[f(o.opt,1),"best plumage for survival"],[f(D.my[L],2),"mean preference at the end"],[pc(D.al[L],0),"cocks surviving at the end"]],C,msg:(o.cut?`Run cut to ${o.R} replicates and ${o.T} generations to keep it quick. `:"")+(D.short?`${D.short} population${D.short>1?"s":""} ran out of surviving cocks and stopped early.`:"")}},
+csv(D){return[["generation",...D.runs.flatMap((_,i)=>["plumage"+(i+1),"preference"+(i+1),"survival"+(i+1)])],...Array.from({length:D.o.T+1},(_,g)=>[g,...D.runs.flatMap(r=>r.mt.length>g?[r.mt[g].toFixed(4),r.my[g].toFixed(4),r.al[g].toFixed(4)]:["","",""])])]}});
+
+/* ---------- drawing ---------- */
+const probe=document.createElement("span");probe.style.display="none";document.body.appendChild(probe);
+const css=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color||"#000"};
+const tk=v=>v===0?"0":(Math.abs(v)<1e-3||Math.abs(v)>=1e6?v.toExponential(0).replace("+",""):Math.abs(v)>=1e4?Math.round(v).toLocaleString("en-GB"):String(+v.toPrecision(3))).replace("-","−");
+function nice(v){if(!(v>0))return 1;const e=Math.pow(10,Math.floor(Math.log10(v)));return[1,2,2.5,5,10].map(m=>m*e).find(c=>c>=v*(1-1e-9))}
+function linTicks(lo,hi,n){const s=nice((hi-lo)/n),t=[];for(let v=Math.ceil(lo/s-1e-9)*s;v<=hi+s*1e-6;v+=s)t.push([Math.abs(v)<s*1e-6?0:v,tk(Math.abs(v)<s*1e-6?0:+v.toPrecision(10))]);return t}
+function linAxis(lo,hi,lab){const s=nice((hi-lo)/4),a=Math.floor(lo/s+1e-9)*s,b=Math.ceil(hi/s-1e-9)*s;return{lo:a,hi:b,ticks:linTicks(a,b,4),lab}}
+function logAxis(lo,hi,lab){let a=Math.floor(Math.log10(Math.max(lo,1e-15))+1e-9),b=Math.ceil(Math.log10(hi)-1e-9);if(a>=b)a=b-1;const st=Math.max(1,Math.ceil((b-a)/5)),t=[];for(let e=b;e>=a;e-=st)t.push([Math.pow(10,e),tk(Math.pow(10,e))]);return{lo:Math.pow(10,a),hi:Math.pow(10,b),ticks:t,lab,log:1}}
+function scaleOf(o){const s=o.scale;
+ if(s==="z"){const Z=Math.log(2*o.n),tf=p=>p<=0?-Z:p>=1?Z:Math.max(-Z,Math.min(Z,Math.log(p/(1-p)))),st=nice(Z/3),ticks=[[-Z,"lost"],[Z,"fixed"]];
+  for(let v=-Math.floor(Z/st)*st;v<=Z;v+=st)if(Math.abs(Math.abs(v)-Z)>.15*Z)ticks.push([v,tk(v)]);return{tf,y:{lo:-Z,hi:Z,ticks,lab:"z = log(p/q)"}}}
+ if(s==="t")return{tf:p=>Math.acos(Math.max(-1,Math.min(1,1-2*p))),y:{lo:0,hi:Math.PI,ticks:[[0,"0"],[Math.PI/4,"π/4"],[Math.PI/2,"π/2"],[3*Math.PI/4,"3π/4"],[Math.PI,"π"]],lab:"angle θ"}};
+ return{tf:p=>p,y:{lo:0,hi:1,ticks:[0,.25,.5,.75,1].map(v=>[v,String(v)]),lab:"gene frequency p"}}}
+const spec=[null,null,null],geo=[null,null,null];
+const norm=s=>s.pts?{...s,n:s.pts.length,x:i=>s.pts[i][0],y:i=>s.pts[i][1]}:s;
+function plot(i,s){spec[i]=s.empty?s:{...s,series:s.series.map(norm)};paint(i)}
+function paint(i){const cv=$("c"+i),s=spec[i];if(!s||!cv.clientWidth)return;const W=cv.clientWidth,H=cv.clientHeight,r=devicePixelRatio||1;cv.width=W*r;cv.height=H*r;const x=cv.getContext("2d");x.setTransform(r,0,0,r,0,0);x.font="13px Inter,sans-serif";geo[i]=null;
+ if(s.empty){x.fillStyle=css("--mute");x.textAlign="center";x.fillText(s.empty,W/2,H/2);return}
+ const L=W<520?62:72,B=38,Tp=14,Rt=14,ax=a=>a.log?v=>Math.log10(Math.max(v,1e-300)):v=>v,fx=ax(s.x),fy=ax(s.y),xl=fx(s.x.lo),xh=fx(s.x.hi),yl=fy(s.y.lo),yh=fy(s.y.hi);
+ const sx=v=>L+(W-L-Rt)*(fx(v)-xl)/(xh-xl||1),sy=v=>H-B-(H-B-Tp)*(Math.min(yh,Math.max(yl,fy(v)))-yl)/(yh-yl||1);
+ x.lineWidth=1;x.strokeStyle=css("--line");x.fillStyle=css("--mute");
+ for(const[v,l]of s.y.ticks){const Y=Math.round(sy(v))+.5;x.beginPath();x.moveTo(L,Y);x.lineTo(W-Rt,Y);x.stroke();x.textAlign="right";x.textBaseline="middle";x.fillText(l,L-6,Y)}
+ let xt=s.x.ticks;if(!xt){const T=s.x.hi,nt=W<520?3:6;xt=s.x.nice?linTicks(s.x.lo,s.x.hi,nt):Array.from({length:T>=nt?nt+1:Math.round(T)+1},(_,j,)=>{const v=T>=nt?Math.round(T*j/nt):j;return[v,v.toLocaleString("en-GB")]})}
+ x.textBaseline="top";let edge=-99;for(const[v,l]of xt.slice().sort((a,b)=>a[0]-b[0])){const w=x.measureText(l).width,X=Math.min(W-w/2-2,sx(v));if(X-w/2<edge+6)continue;x.textAlign="center";x.fillText(l,X,H-B+6);edge=X+w/2}
+ x.textAlign="right";x.fillText(s.x.lab,W-Rt,H-16);x.save();x.translate(12,Tp+(H-B-Tp)/2);x.rotate(-Math.PI/2);x.textAlign="center";x.textBaseline="middle";x.fillText(s.y.lab,0,0);x.restore();
+ x.lineJoin="round";for(const q of s.series){x.strokeStyle=x.fillStyle=css(q.c);
+  if(q.w>0){x.lineWidth=q.w;x.setLineDash(q.dash||[]);x.lineCap=q.cap||"butt";const st=q.pts?1:Math.max(1,Math.floor(q.n/(W*1.5)));x.beginPath();for(let j=0;j<q.n;j+=st)j?x.lineTo(sx(q.x(j)),sy(q.y(j))):x.moveTo(sx(q.x(0)),sy(q.y(0)));if((q.n-1)%st)x.lineTo(sx(q.x(q.n-1)),sy(q.y(q.n-1)));x.stroke();x.setLineDash([]);x.lineCap="butt"}
+  if(q.dot)for(let j=0;j<q.n;j++){x.beginPath();x.arc(sx(q.x(j)),sy(q.y(j)),q.dot,0,7);x.fill()}
+  if(q.ring){x.lineWidth=2;for(let j=0;j<q.n;j++){x.beginPath();x.arc(sx(q.x(j)),sy(q.y(j)),q.ring,0,7);x.stroke()}}}
+ x.fillStyle=css("--ink");x.font="600 13px Inter,sans-serif";x.textBaseline="middle";for(const l of s.labels||[]){x.textAlign=l.al||"left";x.fillText(l.t,sx(l.x)+(l.dx??4),sy(l.y)+l.dy)}
+ geo[i]={L,Rt,W,H,B,Tp,sx,sy,fx,xl,xh}}
+function hover(i,cx){const s=spec[i],g=geo[i],tip=$("t"+i),ln=$("l"+i);if(!s||!g||cx<g.L-4||cx>g.W-g.Rt+4){tip.hidden=ln.hidden=true;return}
+ let u=g.xl+(cx-g.L)/(g.W-g.L-g.Rt)*(g.xh-g.xl);let xv=s.x.log?Math.pow(10,u):u;const named=s.series.filter(q=>q.name&&q.n>0);if(!named.length)return;
+ const idx=q=>{if(!q.pts)return Math.max(0,Math.min(q.n-1,Math.round(xv/(q.x(1)||1))));let b=0,d=1/0;for(let j=0;j<q.n;j++){const e=Math.abs(g.fx(q.x(j))-g.fx(xv));if(e<d){d=e;b=j}}return b};
+ // snap to the most finely spaced named series
+ const lead=named.reduce((a,b)=>(s.near?b.dot||b.ring&&!a.dot?b:b.n>a.n&&!a.dot?b:a:b.n>a.n?b:a));xv=lead.x(idx(lead));const X=g.sx(xv);
+ tip.textContent="";const hd=document.createElement("div");hd.textContent=s.xf?s.xf(xv):s.x.lab+" "+Math.round(xv).toLocaleString("en-GB");tip.append(hd);
+ for(const q of named.slice().reverse()){const a=q.x(0),b=q.x(q.n-1);if(xv<Math.min(a,b)-1e-9||xv>Math.max(a,b)+1e-9)continue;let j=idx(q),v=q.y(j);if(q.pts&&q.w>0&&q.n>1){const k=q.x(j)<xv?Math.min(q.n-1,j+1):Math.max(0,j-1),d=q.x(k)-q.x(j);if(d)v+=(q.y(k)-v)*(xv-q.x(j))/d}
+  const row=document.createElement("div"),val=document.createElement("b"),k=document.createElement("i");k.style.borderColor=`var(${q.c})`;if(q.dash)k.style.borderTopStyle="dashed";val.textContent=q.val?q.val(j):(s.fmt||f)(v);row.append(k,val," "+q.name);tip.append(row)}
+ tip.hidden=ln.hidden=false;ln.style.left=X+"px";ln.style.top=g.Tp+"px";ln.style.height=g.H-g.B-g.Tp+"px";tip.style.left=Math.max(0,Math.min(g.W-tip.offsetWidth,X>g.W/2?X-tip.offsetWidth-10:X+10))+"px"}
+function key(i,items){$("k"+i).innerHTML=items.filter(Boolean).map(([c,t])=>`<span>${c?`<i class="${c}"></i>`:""}${t}</span>`).join("")}
+const cap=(i,t)=>{$("p"+i).innerHTML=t};
+for(const i of[0,1,2]){const c=$("c"+i);c.addEventListener("pointermove",e=>hover(i,e.offsetX));c.addEventListener("pointerdown",e=>hover(i,e.offsetX));c.addEventListener("pointerleave",()=>{$("t"+i).hidden=$("l"+i).hidden=true})}
+
+/* ---------- the page ---------- */
+let cur=null,D=null,store={};try{store=JSON.parse(localStorage.getItem("fisher3")||"{}")||{}}catch(e){}
+const fields=m=>m.groups.flatMap(g=>g[1]);
+const defaults=(m,i)=>{const o={};for(const q of fields(m))o[q.k]=q.def;return Object.assign(o,m.presets[i][1])};
+const save=()=>{try{localStorage.setItem("fisher3",JSON.stringify(store))}catch(e){}};
+function read(){const o={};for(const q of fields(cur)){const e=$("f_"+q.k);if(q.opts){o[q.k]=e.value;continue}let v=parseFloat(e.value);if(!Number.isFinite(v))v=q.def;if(q.int)v=Math.round(v);o[q.k]=Math.min(q.max,Math.max(q.min,v))}return o}
+function put(o){for(const q of fields(cur))if(o[q.k]!=null)$("f_"+q.k).value=o[q.k]}
+function sync(){const o=read();for(const q of fields(cur))if(q.off)$("f_"+q.k).disabled=!!q.off(o);if(cur.fix)cur.fix(o);$("derived").textContent=cur.derived?cur.derived(o):""}
+function open(id){cur=M.find(m=>m.id===id)||M[0];for(const a of $("nav").children)a.toggleAttribute("aria-current",a.hash==="#"+cur.id);
+ const at=$("nav").querySelector("[aria-current]");$("nav").scrollLeft+=at.getBoundingClientRect().left-$("nav").getBoundingClientRect().left-24;
+ $("title").textContent=cur.title;$("src").textContent="Fisher "+cur.src;$("lede").innerHTML=cur.lede.map(t=>`<p class="lede">${t}</p>`).join("");
+ $("ctl").innerHTML=`<label class="wide"><span>Start from a preset</span><select id="preset">${cur.presets.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("")}<option value="-1">Your own settings</option></select></label>`+cur.groups.map(([n,q])=>`<fieldset><legend>${n}</legend>${q.map(c=>`<label${c.opts?' class="wide"':""}><span>${c.label}</span>${c.opts?`<select id="f_${c.k}">${c.opts.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join("")}</select>`:`<input id="f_${c.k}" type="number" min="${c.min}" max="${c.max}" step="${c.int?1:"any"}">`}${c.note?`<small>${c.note}</small>`:""}</label>`).join("")}</fieldset>`).join("");
+ $("f").noValidate=true;const s=store[cur.id];put(defaults(cur,0));if(s){put(s);$("preset").value=s.preset??-1}
+ $("preset").onchange=e=>{const i=+e.target.value;if(i>=0){const seed=$("f_seed")?.value;put(defaults(cur,i));if(seed)$("f_seed").value=seed;sync();run()}};
+ for(const q of fields(cur))$("f_"+q.k).addEventListener("input",()=>{if(q.redraw){if(D){D.o[q.k]=$("f_"+q.k).value;cur.draw(D);(store[cur.id]??={})[q.k]=D.o[q.k];save()}return}if(q.k!=="seed")$("preset").value=-1;sync()});
+ $("again").hidden=!$("f_seed");
+ cur.charts.forEach((c,i)=>{$("h"+i).textContent=c[0];$("p"+i).innerHTML=i?c[1]:"";$("c"+i).setAttribute("aria-label",c[0]||c[1])});$("b2").hidden=cur.charts.length<3;$("b2").parentNode.classList.toggle("solo",cur.charts.length<3);spec.fill(null);sync();run()}
+function run(){const m=cur,o=read();$("msg").textContent="Working…";document.body.setAttribute("aria-busy","true");
+ setTimeout(()=>{if(cur!==m)return;if(m.fix)m.fix(o);D=m.run(o);D.o=o;store[m.id]={...read(),preset:$("preset").value};save();
+  const r=m.report(D);$("stats").innerHTML=r.st.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");$("checks").innerHTML=r.C.map(x=>`<li>${x}</li>`).join("");$("msg").textContent=r.msg;m.draw(D);document.body.removeAttribute("aria-busy")},20)}
+$("nav").innerHTML=M.map(m=>`<a href="#${m.id}">${m.tab}</a>`).join("");
+const go=()=>open(location.hash.slice(1)||"gene");
+addEventListener("hashchange",()=>{if(["notes","sources","new"].includes(location.hash.slice(1)))return;go()});
+const repaint=()=>[0,1,2].forEach(paint),ro=new ResizeObserver(repaint);[0,1,2].forEach(i=>ro.observe($("c"+i)));
+new MutationObserver(repaint).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",repaint);
+$("f").addEventListener("submit",e=>{e.preventDefault();sync();run()});
+$("again").addEventListener("click",()=>{$("f_seed").value=1+Math.floor(Math.random()*99999);run()});
+$("copy").addEventListener("click",async()=>{if(!D)return;try{await navigator.clipboard.writeText(cur.csv(D).map(r=>r.join(",")).join("\n"));$("msg").textContent="Copied as CSV. Paste it into a spreadsheet."}catch(e){$("msg").textContent="Your browser blocked copying."}});
+["notes","sources","new"].includes(location.hash.slice(1))?open("gene"):go();
+}
+</script>
+</body>
+</html>
